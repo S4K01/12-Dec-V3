@@ -1,0 +1,44 @@
+[
+  {
+    "key": "spiral_3d",
+    "name_ar": "الحلزون ثلاثي الأبعاد (3D Helix)",
+    "name_en": "3D Helical Spiral Orbit",
+    "desc_ar": "مدار حلزوني ثلاثي الأبعاد بالسكرول والسحب مع ملف الخريج المعماري الكامل",
+    "desc_en": "Interactive 3D helical scroll orbit paired with the modular graduate dossier"
+  },
+  {
+    "key": "stage_spotlight",
+    "name_ar": "إضاءة المسرح الملكية (Spotlight)",
+    "name_en": "Auditorium Hero Spotlight",
+    "desc_ar": "بورتريه مسرحي ضخم بإطار ذهبي مزدوج بجانب بطاقات الإنجازات والمشروع",
+    "desc_en": "Monumental stage portrait frame alongside structured capstone & honor blocks"
+  },
+  {
+    "key": "editorial_split",
+    "name_ar": "التقسيم التحريري المعماري (Monolith)",
+    "name_en": "Monolith Editorial Split",
+    "desc_ar": "شبكة خطوط 1px مستوحاة من Monolith Studio لعرض فخم عالي التباين",
+    "desc_en": "Precision 1px hairline split dossier inspired by Monolith Studio"
+  },
+  {
+    "key": "royal_podium",
+    "name_ar": "المنصة التتويجية الثلاثية (Podium)",
+    "name_en": "Royal Centerpiece Podium",
+    "desc_ar": "عرض الخريج الحالي في قلب الشاشة مع معاينة الخريج السابق والتالي على الجانبين",
+    "desc_en": "Centers the active graduate flanked by previous and up-next stage previews"
+  },
+  {
+    "key": "timeline_carousel",
+    "name_ar": "الشريط السينمائي الأفقي (Filmstrip)",
+    "name_en": "Cinema Filmstrip Showcase",
+    "desc_ar": "شريط صور تفاعلي علوي للتنقل الفوري مع بطاقة عرض تفصيلية عريضة",
+    "desc_en": "Interactive stage filmstrip selector above a wide-format panoramic dossier"
+  },
+  {
+    "key": "cinematic_grid",
+    "name_ar": "الشبكة السينمائية الشاملة (Grid)",
+    "name_en": "Full-Cohort Cinematic Grid",
+    "desc_ar": "عرض بطاقات جميع الخريجين معاً بتصميم فخم قابل للتصفية حسب القسم",
+    "desc_en": "Displays rich multi-block graduate cards simultaneously across the screen"
+  }
+]

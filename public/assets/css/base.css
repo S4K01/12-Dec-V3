@@ -1,0 +1,435 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — Refined Base Typography, Sculpted Controls & Surfaces
+ * Zero Sticky Rules • Logical RTL/LTR Properties • Custom Switches & Scrollbars
+ * ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html[data-theme="light"],
+html[data-palette="pearl_ivory"] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.34);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.58);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.svg-ico {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.stage-container {
+  width: var(--stage-max);
+  margin-inline: auto;
+}
+
+/* Architectural Double-Hairline Card Frame */
+.monolith-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.monolith-surface-gold {
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.08), var(--bg-surface) 58%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md), var(--glow-gold);
+}
+
+/* Sculpted Form Controls */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+input[type="file"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.89rem;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 42px;
+  padding: 0.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.field-group label {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Custom Luxury Gold Toggle Switch (.check-row) */
+.check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  font-size: 0.87rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 21px;
+  border-radius: 99px;
+  background: var(--bg-stone);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.check-row input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform var(--t-fast), background-color var(--t-fast);
+}
+
+.check-row input[type="checkbox"]:checked {
+  background: rgba(var(--accent-rgb), 0.28);
+  border-color: var(--gold-400);
+}
+
+.check-row input[type="checkbox"]:checked::after {
+  transform: translateX(17px);
+  background: var(--gold-300);
+}
+
+/* Sculpted Button Suite */
+.btn-gold,
+.btn-gold-sm,
+.btn-gold-full,
+.btn-outline,
+.btn-outline-sm,
+.btn-ghost-sm,
+.btn-emerald,
+.btn-danger-sm,
+.pill-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.btn-gold,
+.btn-gold-sm,
+.btn-gold-full {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 52%, var(--gold-600) 100%);
+  color: var(--text-on-gold);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.24);
+}
+
+.btn-gold {
+  padding: 0.78rem 1.45rem;
+  font-size: 0.93rem;
+}
+
+.btn-gold-sm {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.btn-gold-full {
+  width: 100%;
+  padding: 0.84rem 1.3rem;
+  font-size: 0.95rem;
+}
+
+.btn-emerald {
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: linear-gradient(135deg, var(--emerald-400), var(--emerald-500));
+  color: #03150E;
+  padding: 0.68rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+.btn-outline,
+.btn-outline-sm,
+.pill-filter {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.btn-outline {
+  padding: 0.74rem 1.32rem;
+  font-size: 0.9rem;
+}
+
+.btn-outline-sm,
+.pill-filter {
+  padding: 0.46rem 0.88rem;
+  font-size: 0.81rem;
+}
+
+.pill-filter {
+  border-radius: var(--radius-pill);
+}
+
+.pill-filter.is-active {
+  border-color: var(--gold-400);
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--gold-300);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.16);
+}
+
+.btn-ghost-sm {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.81rem;
+}
+
+.btn-danger-sm {
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--danger-400);
+  padding: 0.45rem 0.82rem;
+  font-size: 0.81rem;
+}
+
+.btn-gold:hover,
+.btn-gold-sm:hover,
+.btn-gold-full:hover,
+.btn-outline:hover,
+.btn-outline-sm:hover,
+.btn-ghost-sm:hover,
+.btn-emerald:hover,
+.pill-filter:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--gold-400);
+}
+
+button:disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+/* Complete Semantic Badge Pills */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.66rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.badge-pill.is-gold {
+  border-color: var(--border-strong);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--gold-300);
+}
+
+.badge-pill.is-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald-400);
+}
+
+.badge-pill.is-warn {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--amber-400);
+}
+
+.badge-pill.is-danger,
+.badge-pill.is-bad {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--danger-400);
+}
+
+.badge-pill.is-info {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan-400);
+}
+
+/* Data Tables */
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.78rem 0.85rem;
+  border-block-end: 1px solid var(--border-hairline);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.data-table tbody tr {
+  transition: background-color var(--t-fast);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(var(--accent-rgb), 0.045);
+}
+
+/* Toast Banner */
+.toast-banner {
+  padding: 0.82rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(16, 185, 129, 0.48);
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.89rem;
+  margin-block-end: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.toast-banner.is-error {
+  border-color: rgba(239, 68, 68, 0.52);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

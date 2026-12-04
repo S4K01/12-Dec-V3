@@ -1,0 +1,375 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — Architectural Header, Monumental Hero & Program Strip
+ * Zero Sticky Overlap • Balanced RTL/LTR Lockups • 4K Stage Proportions
+ * ============================================================================ */
+
+.monolith-header {
+  background:
+    linear-gradient(180deg, rgba(var(--accent-rgb), 0.06), transparent),
+    var(--bg-surface);
+  border-block-end: 1px solid var(--border-strong);
+  padding-block: 0.95rem;
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-monogram {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(9, 11, 18, 0.92));
+  color: var(--gold-300);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.09em;
+  box-shadow: var(--glow-gold);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-copy strong {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.brand-copy small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 2rem);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding-block: 0.28rem;
+  border-block-end: 2px solid transparent;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.primary-nav a:hover {
+  color: var(--gold-300);
+  border-block-end-color: var(--gold-400);
+}
+
+.nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--gold-400);
+  font-weight: 800;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.palette-quick-select {
+  width: auto !important;
+  min-width: 158px;
+  padding: 0.42rem 0.68rem !important;
+  font-size: 0.8rem !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* Shared Section Rhythm */
+.stage-section {
+  padding-block: clamp(3.4rem, 5.6vw, 5.8rem);
+  border-block-end: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.monolith-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(var(--accent-rgb), 0.09);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-block-end: 0.95rem;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 10px var(--gold-400);
+}
+
+.monumental-title {
+  margin: 0 0 0.95rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.1vw, 4.45rem);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
+.section-monumental {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  line-height: 1.18;
+  font-weight: 800;
+}
+
+.monolith-lead {
+  margin: 0;
+  max-width: 70ch;
+  font-size: clamp(0.96rem, 1.25vw, 1.18rem);
+  color: var(--text-secondary);
+}
+
+.section-header-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-block-end: 2.3rem;
+}
+
+/* Monumental Hero & Architectural 3-Column Date Lockup */
+.monolith-hero-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(350px, 0.92fr);
+  gap: 2.4rem;
+  align-items: stretch;
+  padding-block-end: 2.4rem;
+  border-block-end: 1px solid var(--border-hairline);
+  margin-block-end: 2.2rem;
+}
+
+.hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ceremony-date-lockup {
+  margin-block-start: 1.45rem;
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.72rem 1.25rem;
+  border-block: 1px solid var(--border-strong);
+  background: rgba(var(--accent-rgb), 0.05);
+  width: fit-content;
+}
+
+.cdl-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cdl-col strong {
+  font-size: 0.92rem;
+  color: var(--gold-300);
+}
+
+.cdl-col small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cdl-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-strong);
+}
+
+.hero-side-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+}
+
+.hero-crest-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12), var(--bg-surface));
+  color: var(--gold-300);
+}
+
+.hero-crest-copy strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.hero-crest-copy small {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.hero-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.metric-cell {
+  padding: 0.98rem 1.15rem;
+  border: 0.5px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.metric-k {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.metric-v {
+  font-size: clamp(1.25rem, 1.85vw, 1.8rem);
+  font-weight: 800;
+  color: var(--gold-300);
+}
+
+/* Ceremony Run-of-Show & Valedictorian Honor Strip */
+.section-program {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(var(--accent-rgb), 0.08), transparent 45%),
+    var(--bg-surface);
+}
+
+.valedictorians-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-block-end: 2.2rem;
+}
+
+.valedictorian-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(140deg, rgba(var(--accent-rgb), 0.11), var(--bg-elevated));
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.valedictorian-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), var(--glow-gold);
+}
+
+.valedictorian-card img {
+  width: 62px;
+  height: 74px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--gold-400);
+  flex-shrink: 0;
+}
+
+.valedictorian-meta strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.valedictorian-meta small {
+  display: block;
+  color: var(--gold-300);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.timeline-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 1rem;
+}
+
+.timeline-step-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.timeline-step-card.is-active {
+  border-color: var(--gold-400);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), var(--bg-canvas));
+  box-shadow: var(--glow-gold);
+}
+
+.timeline-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-time-pill {
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--accent-rgb), 0.15);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+@media (max-width: 1120px) {
+  .monolith-hero-bar {
+    grid-template-columns: 1fr;
+  }
+}

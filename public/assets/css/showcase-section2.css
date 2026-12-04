@@ -1,0 +1,443 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — Section 2 Dynamic Stage Showcase (6 Layouts + 12 Blocks)
+ * ============================================================================ */
+
+.section-stage-showcase {
+  background: var(--s2-bg, var(--bg-surface));
+  font-size: calc(1rem * var(--s2-scale, 1));
+}
+
+.s2-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.s2-layout-switcher,
+.s2-queue-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.queue-counter {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding-inline: 0.65rem;
+  color: var(--s2-accent, var(--gold-300));
+}
+
+/* Layout 1: 3D Helical Spiral Orbit */
+.spiral-3d-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(390px, 0.88fr);
+  gap: 2.2rem;
+  align-items: start;
+  min-height: clamp(580px, 72vh, 840px);
+}
+
+.spiral-viewport {
+  position: relative;
+  height: clamp(560px, 70vh, 790px);
+  perspective: 1500px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.14), transparent 64%),
+    var(--bg-canvas);
+  box-shadow: var(--shadow-lg);
+}
+
+.spiral-axis-line {
+  position: absolute;
+  inset-block: 5%;
+  inset-inline-start: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(var(--accent-rgb), 0.5), transparent);
+  pointer-events: none;
+}
+
+.spiral-stage-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.spiral-node {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: clamp(205px, 16vw, 276px);
+  height: clamp(260px, 21.5vw, 348px);
+  margin-top: calc(clamp(260px, 21.5vw, 348px) * -0.5);
+  margin-inline-start: calc(clamp(205px, 16vw, 276px) * -0.5);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: border-color 220ms ease;
+}
+
+.spiral-node.is-focused {
+  border: 2px solid var(--s2-accent, var(--gold-400));
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.76), 0 0 38px rgba(var(--accent-rgb), 0.32);
+}
+
+.spiral-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spiral-node-caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.2rem 0.9rem 0.8rem;
+  background: linear-gradient(180deg, transparent, rgba(6, 7, 11, 0.96));
+  color: #FFFFFF;
+}
+
+.spiral-node-caption strong {
+  display: block;
+  font-size: 0.93rem;
+}
+
+.spiral-node-caption small {
+  color: var(--s2-accent, var(--gold-300));
+  font-size: 0.74rem;
+}
+
+.spiral-scrubber-bar {
+  position: absolute;
+  inset-inline: 1.2rem;
+  inset-block-end: 1rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 10, 16, 0.88);
+  border: 1px solid var(--border-strong);
+}
+
+.spiral-scrubber-bar input[type="range"] {
+  flex: 1;
+  accent-color: var(--s2-accent, var(--gold-400));
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Layout 2: Auditorium Hero Spotlight */
+.spotlight-hero-shell {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.86fr) minmax(0, 1.14fr);
+  gap: 2.4rem;
+  padding: clamp(1.5rem, 2.8vw, 2.6rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(145deg, var(--bg-canvas), var(--bg-elevated));
+  box-shadow: var(--shadow-lg);
+  align-items: start;
+}
+
+/* Layout 3: Monolith Editorial Split */
+.editorial-split-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1.22fr);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-canvas);
+  box-shadow: var(--shadow-md);
+}
+
+.editorial-portrait-col {
+  border-inline-end: 1px solid var(--border-hairline);
+  min-height: 560px;
+  position: relative;
+}
+
+.editorial-portrait-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorial-content-col {
+  padding: clamp(1.6rem, 3vw, 2.8rem);
+}
+
+/* Layout 4: Royal Centerpiece Podium (Prev / Center Hero / Next) */
+.royal-podium-shell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 230px;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.podium-wing-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  overflow: hidden;
+  opacity: 0.74;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  text-align: center;
+  transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast);
+}
+
+.podium-wing-card:hover {
+  opacity: 1;
+  transform: translateY(-4px);
+  border-color: var(--gold-400);
+}
+
+.podium-wing-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.podium-wing-meta {
+  padding: 0.85rem;
+}
+
+.podium-center-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  gap: 1.8rem;
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--s2-accent, var(--gold-400));
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.1), var(--bg-canvas));
+  box-shadow: var(--shadow-lg), var(--glow-gold);
+}
+
+/* Layout 5: Cinema Filmstrip Showcase */
+.filmstrip-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filmstrip-ribbon {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.filmstrip-thumb {
+  flex: 0 0 92px;
+  height: 112px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.62;
+  background: var(--bg-elevated);
+  transition: opacity var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.filmstrip-thumb.is-active,
+.filmstrip-thumb:hover {
+  opacity: 1;
+  border-color: var(--s2-accent, var(--gold-400));
+  transform: translateY(-2px);
+}
+
+.filmstrip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Layout 6: Full-Cohort Cinematic Grid */
+.cinematic-grid-shell {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+  gap: 1.35rem;
+}
+
+.cinema-grad-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-med), border-color var(--t-fast), box-shadow var(--t-med);
+}
+
+.cinema-grad-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--s2-accent, var(--gold-400));
+  box-shadow: var(--shadow-md);
+}
+
+.cinema-grad-thumb {
+  height: 290px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cinema-grad-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinema-grad-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* 12 Modular Section 2 Dossier Blocks */
+.s2-blocks-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.s2-block-card {
+  grid-column: span 2;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.s2-block-card.is-half {
+  grid-column: span 1;
+}
+
+.s2-block-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--s2-accent, var(--gold-400));
+  margin-block-end: 0.36rem;
+}
+
+.s2-hero-portrait-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  height: clamp(360px, 50vh, 580px);
+  position: relative;
+  background: var(--bg-canvas);
+}
+
+.s2-hero-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.s2-identity-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.45rem);
+  line-height: 1.2;
+}
+
+.s2-nickname-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--s2-accent, var(--gold-300));
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-block-start: 0.45rem;
+}
+
+.s2-quote-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+  border-inline-start: 3px solid var(--s2-accent, var(--gold-400));
+  padding-inline-start: 0.95rem;
+}
+
+.s2-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.s2-custom-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.s2-cf-item {
+  padding: 0.62rem 0.78rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.s2-cf-item small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.s2-cf-item strong {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.s2-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.55rem;
+}
+
+.s2-photo-strip img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1180px) {
+  .spiral-3d-shell,
+  .spotlight-hero-shell,
+  .editorial-split-shell,
+  .royal-podium-shell,
+  .podium-center-stage {
+    grid-template-columns: 1fr;
+  }
+  .podium-wing-card {
+    display: none;
+  }
+}

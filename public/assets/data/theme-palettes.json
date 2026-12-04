@@ -1,0 +1,10 @@
+[
+  { "key": "monolith_gold", "name_ar": "مونوليث شامبين وأوبسيديان", "name_en": "Monolith Champagne Obsidian", "canvas": "#07080C", "surface": "#0F121A", "accent": "#D4AF37", "mode": "dark" },
+  { "key": "emerald_palace", "name_ar": "قصر الزمرد والذهب الملكي", "name_en": "Royal Emerald & Antique Gold", "canvas": "#04130F", "surface": "#09201A", "accent": "#E0B84C", "mode": "dark" },
+  { "key": "sapphire_starlight", "name_ar": "ياقوت منتصف الليل المضيء", "name_en": "Midnight Sapphire Starlight", "canvas": "#050B18", "surface": "#0B162C", "accent": "#DFBC5B", "mode": "dark" },
+  { "key": "velvet_burgundy", "name_ar": "مخمل عنّابي وذهب دافئ", "name_en": "Velvet Burgundy & Warm Gold", "canvas": "#140609", "surface": "#220B11", "accent": "#E3BE59", "mode": "dark" },
+  { "key": "imperial_plum", "name_ar": "أرجواني إمبراطوري ونحاس مصقول", "name_en": "Imperial Plum & Brushed Brass", "canvas": "#100716", "surface": "#1B0D26", "accent": "#DDA94B", "mode": "dark" },
+  { "key": "travertine_bronze", "name_ar": "حجر الترافرتين والبرونز", "name_en": "Warm Travertine & Bronze", "canvas": "#110F0C", "surface": "#1B1713", "accent": "#CFA14A", "mode": "dark" },
+  { "key": "obsidian_platinum", "name_ar": "أونيكس أسود وبلاتين ذهبي", "name_en": "Onyx Studio & Platinum", "canvas": "#060607", "surface": "#101114", "accent": "#D8C088", "mode": "dark" },
+  { "key": "pearl_ivory", "name_ar": "لؤلؤي نهاري وذهب كلاسيكي", "name_en": "Pearl Ivory Daylight Gala", "canvas": "#F6F2E9", "surface": "#FFFFFF", "accent": "#9E7718", "mode": "light" }
+]

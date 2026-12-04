@@ -1,0 +1,125 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — Zero-Lag Phone / Small-Screen Blocker Standalone CSS
+ * ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.mobile-blocker-body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.4rem;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(212, 175, 55, 0.14), transparent 52%),
+    #07080C;
+  color: #F8F7F4;
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.mb-card {
+  width: min(480px, 100%);
+  background: #0F121A;
+  border: 1px solid rgba(212, 175, 55, 0.46);
+  border-radius: 20px;
+  padding: 2rem 1.65rem;
+  text-align: center;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+}
+
+.mb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-end: 1.4rem;
+}
+
+.mb-monogram {
+  padding: 0.36rem 0.88rem;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.13);
+  color: #F4DF96;
+  font-family: 'Playfair Display', 'Cairo', serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.mb-lang-btn {
+  padding: 0.36rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mb-crest {
+  color: #D4AF37;
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.mb-card h1 {
+  margin: 0 0 0.7rem;
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: #F4DF96;
+}
+
+.mb-card p {
+  margin: 0 0 1.35rem;
+  font-size: 0.93rem;
+  color: #B4BDD0;
+  line-height: 1.7;
+}
+
+.mb-meta {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-end: 1.35rem;
+}
+
+.mb-meta > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+  background: #151925;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.83rem;
+}
+
+.mb-meta span {
+  color: #8A96AC;
+}
+
+.mb-meta strong {
+  color: #F8F7F4;
+}
+
+.mb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: #8894AA;
+}
+
+.mb-admin-link {
+  color: #F4DF96;
+  text-decoration: none;
+  font-weight: 700;
+}

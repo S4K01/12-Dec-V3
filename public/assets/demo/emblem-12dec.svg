@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#07080B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7E7AD"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7418"/>
+    </linearGradient>
+  </defs>
+  <circle cx="180" cy="180" r="172" fill="url(#crestGlow)"/>
+  <circle cx="180" cy="180" r="152" fill="#0B0D14" stroke="url(#goldMetal)" stroke-width="3"/>
+  <circle cx="180" cy="180" r="138" fill="none" stroke="url(#goldMetal)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <circle cx="180" cy="180" r="122" fill="none" stroke="url(#goldMetal)" stroke-opacity="0.7" stroke-width="1.5"/>
+  <polygon points="180,74 248,104 180,134 112,104" fill="#121623" stroke="url(#goldMetal)" stroke-width="2.5"/>
+  <path d="M142,118 L142,144 C142,156 218,156 218,144 L218,118" fill="none" stroke="url(#goldMetal)" stroke-width="2"/>
+  <line x1="244" y1="105" x2="244" y2="146" stroke="url(#goldMetal)" stroke-width="2.2"/>
+  <circle cx="244" cy="150" r="4.5" fill="#F7E7AD"/>
+  <text x="180" y="206" text-anchor="middle" fill="url(#goldMetal)" font-family="Georgia, serif" font-size="42" font-weight="700" letter-spacing="4">12/DEC</text>
+  <line x1="108" y1="224" x2="252" y2="224" stroke="url(#goldMetal)" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="180" y="250" text-anchor="middle" fill="#E5DEC9" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="5">CLASS OF 2026</text>
+  <text x="180" y="274" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="3">COMMENCEMENT STAGE</text>
+</svg>

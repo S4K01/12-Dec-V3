@@ -1,0 +1,22 @@
+[
+  { "key": "monolith_rise", "name_ar": "صعود المونوليث المعماري", "name_en": "Monolith Architectural Rise", "category": "entrance", "default_easing": "power3.out" },
+  { "key": "curtain_split", "name_ar": "انكشاف الستارة المسرحية", "name_en": "Stage Curtain Split Reveal", "category": "curtain", "default_easing": "expo.out" },
+  { "key": "spiral_helix_3d", "name_ar": "مدار حلزوني ثلاثي الأبعاد", "name_en": "3D Helical Spiral Orbit", "category": "3d", "default_easing": "power2.out" },
+  { "key": "spotlight_zoom", "name_ar": "تركيز إضاءة المسرح", "name_en": "Auditorium Spotlight Zoom", "category": "stage", "default_easing": "power4.out" },
+  { "key": "mosaic_cascade", "name_ar": "تدفق الفسيفساء المتوازن", "name_en": "Balanced Mosaic Cascade", "category": "grid", "default_easing": "power2.out" },
+  { "key": "editorial_slide", "name_ar": "انزلاق تحريري ناعم", "name_en": "Editorial Directional Slide", "category": "entrance", "default_easing": "power3.out" },
+  { "key": "champagne_blur_in", "name_ar": "تلاشي ضبابي ذهبي", "name_en": "Champagne Focus Unblur", "category": "cinema", "default_easing": "power2.out" },
+  { "key": "perspective_flip", "name_ar": "استدارة منظورية ثلاثية", "name_en": "3D Perspective Card Flip", "category": "3d", "default_easing": "back.out(1.2)" },
+  { "key": "elastic_bounce", "name_ar": "ارتداد مرن GSAP", "name_en": "GSAP Elastic Spring Bounce", "category": "physics", "default_easing": "elastic.out(1, 0.52)" },
+  { "key": "hairline_draw", "name_ar": "رسم الخطوط المعمارية", "name_en": "Hairline Architectural Reveal", "category": "editorial", "default_easing": "power2.inOut" },
+  { "key": "stagger_wave", "name_ar": "موجة تتابع متناسقة", "name_en": "Synchronized Stagger Wave", "category": "grid", "default_easing": "sine.out" },
+  { "key": "velvet_fade", "name_ar": "ظهور مخملي هادئ", "name_en": "Velvet Cinematic Fade", "category": "cinema", "default_easing": "power1.out" },
+  { "key": "horizon_glide", "name_ar": "انسياب الأفق المستقبلي", "name_en": "Horizon Panoramic Glide", "category": "entrance", "default_easing": "power3.out" },
+  { "key": "royal_scale_pop", "name_ar": "بروز ملكي فخم", "name_en": "Royal Crest Scale Pop", "category": "stage", "default_easing": "back.out(1.4)" },
+  { "key": "kinetic_skew", "name_ar": "حركة ديناميكية مائلة", "name_en": "Kinetic Velocity Skew", "category": "physics", "default_easing": "power3.out" },
+  { "key": "gold_shutter_wipe", "name_ar": "مسحة المصراع الذهبي", "name_en": "Golden Shutter Wipe", "category": "curtain", "default_easing": "expo.out" },
+  { "key": "orbit_depth_lift", "name_ar": "رفع عميق من الخلفية", "name_en": "Deep Z-Space Stage Lift", "category": "3d", "default_easing": "power4.out" },
+  { "key": "pillar_stagger", "name_ar": "تصاعد الأعمدة المتتابعة", "name_en": "Architectural Pillar Stagger", "category": "grid", "default_easing": "power3.out" },
+  { "key": "ceremonial_float", "name_ar": "طفو احتفالي هادئ", "name_en": "Ceremonial Silk Float", "category": "cinema", "default_easing": "sine.out" },
+  { "key": "none", "name_ar": "ثابت بدون حركة", "name_en": "Static (Instant Render)", "category": "utility", "default_easing": "none" }
+]

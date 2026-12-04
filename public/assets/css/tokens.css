@@ -1,0 +1,185 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — 8-Palette Architectural Gala Design Tokens (1080p / 4K)
+ * ============================================================================ */
+
+:root,
+html[data-palette="monolith_gold"] {
+  --bg-canvas: #07080C;
+  --bg-surface: #0F121A;
+  --bg-elevated: #161B27;
+  --bg-stone: #1E2434;
+  --bg-input: #0A0D14;
+  --bg-footer: #0C0F17;
+  --bg-glass: rgba(15, 18, 26, 0.84);
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(212, 175, 55, 0.44);
+  --gold-200: #FAF0CA;
+  --gold-300: #F4DF96;
+  --gold-400: #D4AF37;
+  --gold-500: #BE9625;
+  --gold-600: #967215;
+  --accent-rgb: 212, 175, 55;
+  --cyan-400: #38BDF8;
+  --emerald-400: #34D399;
+  --emerald-500: #10B981;
+  --amber-400: #FBBF24;
+  --danger-400: #F87171;
+  --danger-500: #EF4444;
+  --text-primary: #F9F7F2;
+  --text-secondary: #B4BDD0;
+  --text-muted: #78839B;
+  --text-on-gold: #090A0F;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 76px rgba(0, 0, 0, 0.68);
+  --glow-gold: 0 0 34px rgba(var(--accent-rgb), 0.18);
+  --font-sans: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', 'Cairo', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --stage-max: min(1780px, 100% - clamp(2rem, 5vw, 6.5rem));
+  --t-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --t-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --t-slow: 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-palette="emerald_palace"] {
+  --bg-canvas: #04130F;
+  --bg-surface: #081E18;
+  --bg-elevated: #0E2B23;
+  --bg-stone: #153B30;
+  --bg-input: #061813;
+  --bg-footer: #061914;
+  --bg-glass: rgba(8, 30, 24, 0.86);
+  --border-strong: rgba(224, 184, 76, 0.46);
+  --gold-300: #F7E3A1;
+  --gold-400: #E0B84C;
+  --gold-600: #A47E1E;
+  --accent-rgb: 224, 184, 76;
+  --text-secondary: #B7CFC7;
+  --text-muted: #79998E;
+}
+
+html[data-palette="sapphire_starlight"] {
+  --bg-canvas: #050B18;
+  --bg-surface: #0A152B;
+  --bg-elevated: #112140;
+  --bg-stone: #192E57;
+  --bg-input: #071022;
+  --bg-footer: #081225;
+  --bg-glass: rgba(10, 21, 43, 0.86);
+  --border-strong: rgba(223, 188, 91, 0.45);
+  --gold-300: #F8E7B0;
+  --gold-400: #DFBC5B;
+  --gold-600: #9E7B20;
+  --accent-rgb: 223, 188, 91;
+  --text-secondary: #B5C5E0;
+  --text-muted: #768BB0;
+}
+
+html[data-palette="velvet_burgundy"] {
+  --bg-canvas: #130609;
+  --bg-surface: #210B11;
+  --bg-elevated: #2F1119;
+  --bg-stone: #401823;
+  --bg-input: #19080D;
+  --bg-footer: #1B090E;
+  --bg-glass: rgba(33, 11, 17, 0.86);
+  --border-strong: rgba(227, 190, 89, 0.46);
+  --gold-300: #FAE7AD;
+  --gold-400: #E3BE59;
+  --gold-600: #A57F1E;
+  --accent-rgb: 227, 190, 89;
+  --text-secondary: #D7BEC4;
+  --text-muted: #9F7F88;
+}
+
+html[data-palette="imperial_plum"] {
+  --bg-canvas: #0F0716;
+  --bg-surface: #1A0D26;
+  --bg-elevated: #261437;
+  --bg-stone: #341C4B;
+  --bg-input: #14091E;
+  --bg-footer: #150A1F;
+  --bg-glass: rgba(26, 13, 38, 0.86);
+  --border-strong: rgba(221, 169, 75, 0.46);
+  --gold-300: #F6DFAA;
+  --gold-400: #DDA94B;
+  --gold-600: #9F701B;
+  --accent-rgb: 221, 169, 75;
+  --text-secondary: #CBBEDB;
+  --text-muted: #9180A6;
+}
+
+html[data-palette="travertine_bronze"] {
+  --bg-canvas: #100E0B;
+  --bg-surface: #1A1612;
+  --bg-elevated: #25201A;
+  --bg-stone: #332C24;
+  --bg-input: #14110E;
+  --bg-footer: #16130F;
+  --bg-glass: rgba(26, 22, 18, 0.86);
+  --border-strong: rgba(207, 161, 74, 0.46);
+  --gold-300: #F1D9A2;
+  --gold-400: #CFA14A;
+  --gold-600: #916B20;
+  --accent-rgb: 207, 161, 74;
+  --text-secondary: #CDC4B6;
+  --text-muted: #948979;
+}
+
+html[data-palette="obsidian_platinum"] {
+  --bg-canvas: #060608;
+  --bg-surface: #101115;
+  --bg-elevated: #181A20;
+  --bg-stone: #23262F;
+  --bg-input: #0B0C0F;
+  --bg-footer: #0C0D11;
+  --bg-glass: rgba(16, 17, 21, 0.88);
+  --border-strong: rgba(216, 192, 136, 0.44);
+  --gold-300: #F5EBD0;
+  --gold-400: #D8C088;
+  --gold-600: #9A824C;
+  --accent-rgb: 216, 192, 136;
+  --text-secondary: #C0C4CE;
+  --text-muted: #808694;
+}
+
+html[data-palette="pearl_ivory"],
+html[data-theme="light"] {
+  --bg-canvas: #F6F2E9;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFE9DC;
+  --bg-stone: #E4DCCB;
+  --bg-input: #FAF7F0;
+  --bg-footer: #EAE2D2;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --border-hairline: rgba(18, 22, 33, 0.11);
+  --border-subtle: rgba(18, 22, 33, 0.18);
+  --border-strong: rgba(158, 119, 24, 0.46);
+  --gold-200: #5E4306;
+  --gold-300: #7B590B;
+  --gold-400: #9E7718;
+  --gold-500: #876310;
+  --gold-600: #6B4D09;
+  --accent-rgb: 158, 119, 24;
+  --text-primary: #111520;
+  --text-secondary: #3D465A;
+  --text-muted: #667187;
+  --text-on-gold: #FFFDF9;
+  --shadow-sm: 0 8px 22px rgba(17, 21, 32, 0.07);
+  --shadow-md: 0 16px 38px rgba(17, 21, 32, 0.11);
+  --shadow-lg: 0 26px 64px rgba(17, 21, 32, 0.16);
+  --glow-gold: 0 0 24px rgba(158, 119, 24, 0.14);
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --stage-max: min(2440px, 100% - 8rem);
+  }
+}

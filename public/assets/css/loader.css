@@ -1,0 +1,114 @@
+/* ============================================================================
+ * 12/DEC Project 2 v2 — 0% -> 100% Kinetic Preloader & Split Curtain
+ * Ironclad dismissal ensures the overlay NEVER blocks pointer clicks post-load.
+ * ============================================================================ */
+
+.stage-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.stage-loader.is-done,
+.stage-loader.is-dismissed,
+.stage-loader[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.loader-curtain-panel {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.5%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.08), transparent 65%),
+    #06070B;
+  z-index: 1;
+}
+
+.loader-curtain-panel.panel-top {
+  inset-block-start: 0;
+  border-block-end: 1px solid rgba(var(--accent-rgb), 0.42);
+}
+
+.loader-curtain-panel.panel-bottom {
+  inset-block-end: 0;
+  border-block-start: 1px solid rgba(var(--accent-rgb), 0.42);
+}
+
+.loader-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+  width: min(680px, 92vw);
+  padding: 2rem;
+}
+
+.loader-emblem-ring {
+  color: var(--gold-300);
+  filter: drop-shadow(0 0 28px rgba(var(--accent-rgb), 0.35));
+}
+
+.loader-counter-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  line-height: 0.92;
+  direction: ltr;
+}
+
+.loader-counter {
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 9vw, 8.6rem);
+  font-weight: 800;
+  color: #FAF6EC;
+  letter-spacing: -0.02em;
+}
+
+.loader-pct {
+  font-size: clamp(1.5rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: var(--gold-400);
+}
+
+.loader-headline {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.25vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.loader-progress-rail {
+  width: min(460px, 86vw);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-600), var(--gold-300));
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.75);
+}
+
+.loader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}

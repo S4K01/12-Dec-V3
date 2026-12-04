@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="g30" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#261D3D"/>
+      <stop offset="100%" stop-color="#161124"/>
+    </linearGradient>
+    <radialGradient id="aura30" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#D9B64E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#161124" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#g30)"/>
+  <rect width="640" height="800" fill="url(#aura30)"/>
+  <rect x="22" y="22" width="596" height="756" rx="18" fill="none" stroke="#D9B64E" stroke-opacity="0.38" stroke-width="1.5"/>
+  <rect x="34" y="34" width="572" height="732" rx="12" fill="none" stroke="#D9B64E" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="320" cy="268" r="118" fill="none" stroke="#D9B64E" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="320" cy="252" r="68" fill="#D9B64E" fill-opacity="0.18" stroke="#DDD6FE" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M188 492 C188 398, 452 398, 452 492 L472 590 L168 590 Z" fill="#D9B64E" fill-opacity="0.15" stroke="#D9B64E" stroke-opacity="0.45" stroke-width="2"/>
+  <polygon points="320,148 408,184 320,218 232,184" fill="#161124" stroke="#DDD6FE" stroke-width="2.2"/>
+  <line x1="404" y1="185" x2="404" y2="236" stroke="#DDD6FE" stroke-width="2.2"/>
+  <circle cx="404" cy="240" r="5" fill="#DDD6FE"/>
+  <rect x="236" y="624" width="168" height="36" rx="18" fill="#161124" fill-opacity="0.82" stroke="#D9B64E" stroke-opacity="0.55"/>
+  <text x="320" y="648" text-anchor="middle" fill="#DDD6FE" font-family="Georgia, serif" font-size="16" font-weight="700" letter-spacing="3">12/DEC • AI</text>
+  <text x="320" y="706" text-anchor="middle" fill="#F8F7F4" font-family="Georgia, serif" font-size="28" font-weight="700" letter-spacing="4">STAGE #030</text>
+</svg>
