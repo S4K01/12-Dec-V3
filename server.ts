@@ -1,14 +1,13 @@
 import express, { type Request, type Response } from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
-import { createServer as createViteServer } from 'vite';
 import { createInitialPortalState, PORTAL_SCHEMA_VERSION } from './src/data/seedData';
 import type { PortalState, StageLiveState } from './src/types';
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 const ROOT_DIR = process.cwd();
-const DATA_DIR = path.join(ROOT_DIR, '.data');
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT_DIR, '.data');
 const SNAPSHOT_FILE = path.join(DATA_DIR, 'portal-state.json');
 
 function loadState(): PortalState {
@@ -69,6 +68,11 @@ function broadcastStageEvent(state: StageLiveState): void {
 async function startServer(): Promise<void> {
   const app = express();
   app.use(express.json({ limit: '25mb' }));
+
+  // Docker & LAN Healthcheck
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true, mode: IS_PROD ? 'production' : 'development', graduates: portalState.graduates.length });
+  });
 
   // Public + Admin Full State Bootstrap
   app.get('/api/portal/state', (_req: Request, res: Response) => {
@@ -174,8 +178,9 @@ async function startServer(): Promise<void> {
     res.json({ ok: true, state: portalState });
   });
 
-  // Mount Vite middleware in dev or serve dist in prod
+  // Mount Vite middleware in dev or serve built static dist in prod (Docker)
   if (!IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: 'spa',
@@ -183,7 +188,7 @@ async function startServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.join(ROOT_DIR, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { maxAge: '7d', index: false }));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });

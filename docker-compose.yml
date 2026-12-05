@@ -1,0 +1,15 @@
+services:
+  stage-showcase:
+    container_name: dec12-project2-stage
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${HOST_PORT:-8082}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/.data
+    volumes:
+      - ./.data:/app/.data
+    restart: unless-stopped
