@@ -64,20 +64,28 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
   return (
     <section
       id="section-stage"
-      className="relative py-24 border-b border-[var(--border-hairline)]"
-      style={{ backgroundColor: settings.sec2_bg_color || 'var(--bg-canvas)' }}
+      className="relative py-28 border-b border-[var(--border-hairline)] stage-spotlight-aura"
+      style={{
+        backgroundColor:
+          settings.color_mode === 'light' && (!settings.sec2_bg_color || settings.sec2_bg_color.toLowerCase() === '#06070b')
+            ? 'var(--bg-canvas)'
+            : settings.sec2_bg_color || 'var(--bg-canvas)',
+      }}
     >
       <div className="stage-container">
-        {/* Header & 6-Layout Switcher */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-10">
+        {/* Section Header & Layout Switcher */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 pb-10 mb-12 border-b border-[var(--border-hairline)]">
           <div>
-            <div className="text-xs font-medium mb-1.5" style={{ color: settings.sec2_accent_color }}>
-              02. {lang === 'ar' ? 'منصة التكريم الديناميكية (6 قوالب)' : 'Dynamic Stage Showcase (6 Switchable Layouts)'}
+            <div className="text-xs font-medium tracking-wider mb-2" style={{ color: settings.sec2_accent_color }}>
+              02. {lang === 'ar' ? 'بطاقة كل طالب' : 'Student Spotlight'}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+            <h2
+              className="font-display text-3xl sm:text-5xl font-bold text-[var(--text-primary)] leading-tight"
+              style={{ textWrap: 'balance' }}
+            >
               {lang === 'ar' ? settings.sec2_title_ar : settings.sec2_title_en}
             </h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3 max-w-2xl leading-relaxed">
               {lang === 'ar' ? settings.sec2_sub_ar : settings.sec2_sub_en}
             </p>
           </div>
@@ -99,12 +107,14 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {lang === 'ar' ? preset.name_ar.split(' (')[0] : preset.name_en.split(' ')[0] + ' ' + (preset.name_en.split(' ')[1] || '')}
+                  {lang === 'ar'
+                    ? preset.name_ar.split(' (')[0]
+                    : preset.name_en.split(' ')[0] + ' ' + (preset.name_en.split(' ')[1] || '')}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center gap-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg px-2 py-1">
+            <div className="flex items-center gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg px-2 py-1">
               <button
                 type="button"
                 onClick={() => onSelectIndex((safeIdx - 1 + roster.length) % roster.length)}
@@ -113,7 +123,7 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
               >
                 {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
               </button>
-              <span className="text-xs font-mono-tabular text-[var(--text-primary)] px-2">
+              <span className="text-xs font-mono-tabular text-[var(--gold-300)] px-2">
                 {String(safeIdx + 1).padStart(2, '0')} / {String(roster.length).padStart(2, '0')}
               </span>
               <button
@@ -128,9 +138,9 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
           </div>
         </div>
 
-        {/* LAYOUT 1: TRUE WebGL Three.js 3D Helical Spiral + Side Modular Dossier */}
+        {/* LAYOUT 1: TRUE WebGL Three.js 3D Helical Spiral + Editorial Monograph Dossier */}
         {layout === 'spiral_3d' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
             <div className="lg:col-span-7 space-y-4">
               <Spiral3DCanvas
                 graduates={roster}
@@ -141,9 +151,9 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
                 accentHex={settings.sec2_accent_color}
                 bgHex={settings.sec2_bg_color}
               />
-              {/* Precision Scrubber */}
-              <div className="flex items-center gap-4 px-4 py-3 rounded-xl surface-panel">
-                <span className="text-xs font-mono-tabular text-[var(--text-muted)] whitespace-nowrap">
+              {/* Architectural Precision Scrubber */}
+              <div className="flex items-center gap-5 px-5 py-3.5 border-y border-[var(--border-hairline)]">
+                <span className="text-xs font-mono-tabular text-[var(--gold-400)] whitespace-nowrap">
                   #{roster[0]?.stage_number}
                 </span>
                 <input
@@ -161,7 +171,7 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-5 surface-panel rounded-2xl p-6 sm:p-7">
+            <div className="lg:col-span-5 lg:ps-4">
               <GraduateDossier
                 graduate={activeGrad}
                 blocks={blocks}
@@ -181,26 +191,27 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
 
         {/* LAYOUT 2: Auditorium Hero Spotlight */}
         {layout === 'stage_spotlight' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden hairline-gold min-h-[520px] bg-[var(--bg-surface)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
+            <div className="lg:col-span-5 relative cinema-frame-corners rounded-2xl overflow-hidden hairline-gold min-h-[540px] bg-[#06070B]">
               <img
                 src={activeGrad.photo_url}
                 alt={lang === 'ar' ? activeGrad.full_name_ar : activeGrad.full_name_en}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
                 style={{ objectPosition: `${activeGrad.focal_x}% ${activeGrad.focal_y}%` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-              <div className="absolute bottom-6 inset-x-6">
-                <div className="text-xs font-mono-tabular" style={{ color: settings.sec2_accent_color }}>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="absolute bottom-7 inset-x-7">
+                <div className="text-xs font-mono-tabular tracking-wider" style={{ color: settings.sec2_accent_color }}>
                   STAGE #{activeGrad.stage_number} · {activeGrad.department_code}
                 </div>
-                <div className="font-display text-3xl font-bold text-white mt-1">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">
                   {lang === 'ar' ? activeGrad.full_name_ar : activeGrad.full_name_en}
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 surface-panel rounded-2xl p-7 sm:p-9">
+            <div className="lg:col-span-7 py-2">
               <GraduateDossier
                 graduate={activeGrad}
                 blocks={blocks}
@@ -218,10 +229,10 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
           </div>
         )}
 
-        {/* LAYOUT 3: Monolith Editorial Split (1px Hairline Architecture) */}
+        {/* LAYOUT 3: Monolith Editorial Split (Hairline Architecture) */}
         {layout === 'editorial_split' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border-hairline)] rounded-2xl overflow-hidden bg-[var(--bg-surface)]">
-            <div className="lg:col-span-6 p-8 sm:p-10 border-b lg:border-b-0 lg:border-e border-[var(--border-hairline)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-y border-[var(--border-hairline)]">
+            <div className="lg:col-span-6 py-10 lg:pe-12 border-b lg:border-b-0 lg:border-e border-[var(--border-hairline)]">
               <GraduateDossier
                 graduate={activeGrad}
                 blocks={blocks}
@@ -236,43 +247,47 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
                 hidePortraitBlock={true}
               />
             </div>
-            <div className="lg:col-span-6 relative min-h-[480px] bg-[var(--bg-input)]">
-              <img
-                src={activeGrad.photo_url}
-                alt={lang === 'ar' ? activeGrad.full_name_ar : activeGrad.full_name_en}
-                className="w-full h-full object-cover"
-                style={{ objectPosition: `${activeGrad.focal_x}% ${activeGrad.focal_y}%` }}
-              />
+            <div className="lg:col-span-6 lg:ps-12 py-10">
+              <div className="relative h-full min-h-[520px] rounded-xl overflow-hidden hairline-border bg-[#06070B]">
+                <img
+                  src={activeGrad.photo_url}
+                  alt={lang === 'ar' ? activeGrad.full_name_ar : activeGrad.full_name_en}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: `${activeGrad.focal_x}% ${activeGrad.focal_y}%` }}
+                />
+              </div>
             </div>
           </div>
         )}
 
         {/* LAYOUT 4: Royal Centerpiece Podium (Prev | Active | Next) */}
         {layout === 'royal_podium' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {prevGrad && (
               <button
                 type="button"
                 onClick={() => onSelectIndex((safeIdx - 1 + roster.length) % roster.length)}
-                className="hidden lg:block lg:col-span-3 rounded-xl overflow-hidden surface-panel opacity-60 hover:opacity-100 transition-opacity text-start cursor-pointer"
+                className="hidden lg:block lg:col-span-3 rounded-xl overflow-hidden border border-[var(--border-hairline)] opacity-55 hover:opacity-100 hover:border-[var(--border-strong)] transition-all text-start cursor-pointer"
               >
-                <div className="aspect-[3/4]">
+                <div className="aspect-[3/4] bg-[#06070B]">
                   <img
                     src={prevGrad.photo_url}
                     alt={lang === 'ar' ? prevGrad.full_name_ar : prevGrad.full_name_en}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-3.5">
-                  <div className="text-[11px] font-mono-tabular text-[var(--text-muted)]">#{prevGrad.stage_number}</div>
-                  <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                <div className="p-4 bg-[var(--bg-surface)]">
+                  <div className="text-[11px] font-mono-tabular text-[var(--gold-400)]">#{prevGrad.stage_number}</div>
+                  <div className="font-display text-sm font-bold text-[var(--text-primary)] truncate mt-0.5">
                     {lang === 'ar' ? prevGrad.full_name_ar : prevGrad.full_name_en}
                   </div>
                 </div>
               </button>
             )}
 
-            <div className="lg:col-span-6 surface-panel hairline-gold rounded-2xl p-6 sm:p-8">
+            <div className="lg:col-span-6 surface-panel hairline-gold rounded-2xl p-8 sm:p-10">
               <GraduateDossier
                 graduate={activeGrad}
                 blocks={blocks}
@@ -291,18 +306,19 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectIndex((safeIdx + 1) % roster.length)}
-                className="hidden lg:block lg:col-span-3 rounded-xl overflow-hidden surface-panel opacity-60 hover:opacity-100 transition-opacity text-start cursor-pointer"
+                className="hidden lg:block lg:col-span-3 rounded-xl overflow-hidden border border-[var(--border-hairline)] opacity-55 hover:opacity-100 hover:border-[var(--border-strong)] transition-all text-start cursor-pointer"
               >
-                <div className="aspect-[3/4]">
+                <div className="aspect-[3/4] bg-[#06070B]">
                   <img
                     src={nextGrad.photo_url}
                     alt={lang === 'ar' ? nextGrad.full_name_ar : nextGrad.full_name_en}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-3.5">
-                  <div className="text-[11px] font-mono-tabular text-[var(--text-muted)]">#{nextGrad.stage_number}</div>
-                  <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                <div className="p-4 bg-[var(--bg-surface)]">
+                  <div className="text-[11px] font-mono-tabular text-[var(--gold-400)]">#{nextGrad.stage_number}</div>
+                  <div className="font-display text-sm font-bold text-[var(--text-primary)] truncate mt-0.5">
                     {lang === 'ar' ? nextGrad.full_name_ar : nextGrad.full_name_en}
                   </div>
                 </div>
@@ -313,23 +329,23 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
 
         {/* LAYOUT 5: Cinema Filmstrip Carousel */}
         {layout === 'timeline_carousel' && (
-          <div className="space-y-6">
-            <div className="flex gap-3 overflow-x-auto pb-2">
+          <div className="space-y-8">
+            <div className="flex gap-3 overflow-x-auto pb-3 border-b border-[var(--border-hairline)]">
               {roster.map((g, idx) => (
                 <button
                   key={g.id}
                   type="button"
                   onClick={() => onSelectIndex(idx)}
-                  className={`shrink-0 w-36 rounded-xl overflow-hidden border transition-all text-start cursor-pointer ${
+                  className={`shrink-0 w-36 rounded-lg overflow-hidden border transition-all text-start cursor-pointer ${
                     idx === safeIdx
-                      ? 'border-[var(--gold-400)] scale-[1.02]'
-                      : 'border-[var(--border-hairline)] opacity-65 hover:opacity-100'
+                      ? 'border-[var(--gold-400)] opacity-100'
+                      : 'border-[var(--border-hairline)] opacity-55 hover:opacity-100'
                   }`}
                 >
-                  <div className="h-28 bg-[var(--bg-surface)]">
-                    <img src={g.photo_url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                  <div className="h-28 bg-[#06070B]">
+                    <img src={g.photo_url} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" loading="lazy" />
                   </div>
-                  <div className="p-2 bg-[var(--bg-surface)]">
+                  <div className="p-2.5 bg-[var(--bg-surface)]">
                     <div className="text-[10px] font-mono-tabular text-[var(--gold-400)]">#{g.stage_number}</div>
                     <div className="text-xs font-medium text-[var(--text-primary)] truncate">
                       {lang === 'ar' ? g.full_name_ar : g.full_name_en}
@@ -339,11 +355,12 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
               ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 surface-panel rounded-2xl p-6 sm:p-8 items-stretch">
-              <div className="lg:col-span-4 rounded-xl overflow-hidden min-h-[340px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+              <div className="lg:col-span-4 rounded-xl overflow-hidden hairline-gold min-h-[380px] bg-[#06070B]">
                 <img
                   src={activeGrad.photo_url}
                   alt={lang === 'ar' ? activeGrad.full_name_ar : activeGrad.full_name_en}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                   style={{ objectPosition: `${activeGrad.focal_x}% ${activeGrad.focal_y}%` }}
                 />
@@ -367,32 +384,35 @@ export const Section2Showcase: React.FC<Section2ShowcaseProps> = ({
           </div>
         )}
 
-        {/* LAYOUT 6: Full-Cohort Cinematic Grid */}
+        {/* LAYOUT 6: Full-Cohort Roster Grid */}
         {layout === 'cinematic_grid' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {roster.slice(0, 18).map((g, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-10">
+            {roster.map((g, idx) => (
               <article
                 key={g.id}
                 onClick={() => onSelectIndex(idx)}
-                className={`surface-panel rounded-2xl p-5 transition-all cursor-pointer ${
-                  idx === safeIdx ? 'border-[var(--border-strong)]' : 'hover:border-[var(--border-subtle)]'
+                className={`group pt-6 border-t transition-colors cursor-pointer ${
+                  idx === safeIdx
+                    ? 'border-[var(--gold-400)]'
+                    : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 <div className="flex items-center gap-4 mb-4">
                   <img
                     src={g.photo_url}
                     alt={lang === 'ar' ? g.full_name_ar : g.full_name_en}
-                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[var(--border-hairline)]"
+                    referrerPolicy="no-referrer"
+                    className="w-20 h-24 rounded-lg object-cover shrink-0 border border-[var(--border-hairline)]"
                     style={{ objectPosition: `${g.focal_x}% ${g.focal_y}%` }}
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-mono-tabular" style={{ color: settings.sec2_accent_color }}>
-                      #{g.stage_number} · {g.department_code} · {g.gpa_value.toFixed(2)}
+                      #{g.stage_number} · {g.department_code} · GPA {g.gpa_value.toFixed(2)}
                     </div>
-                    <h3 className="font-display font-bold text-lg text-[var(--text-primary)] truncate">
+                    <h3 className="font-display font-bold text-xl text-[var(--text-primary)] truncate mt-0.5 group-hover:text-[var(--gold-300)] transition-colors">
                       {lang === 'ar' ? g.full_name_ar : g.full_name_en}
                     </h3>
-                    <div className="text-xs text-[var(--text-muted)] truncate">
+                    <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                       {lang === 'ar' ? g.specialization_ar : g.specialization_en}
                     </div>
                   </div>

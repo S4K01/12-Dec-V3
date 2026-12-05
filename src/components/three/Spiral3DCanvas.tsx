@@ -29,7 +29,7 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
   lang,
   isRtl,
   accentHex = '#D4AF37',
-  bgHex = '#0B0E17',
+  bgHex = '#090C14',
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const activeIndexRef = useRef(activeIndex);
@@ -42,25 +42,26 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
   isRtlRef.current = isRtl;
   accentRef.current = accentHex;
 
-  // Limit active spiral meshes cleanly to up to 36 entries around the roster for 60FPS crispness
   const visibleGraduates = graduates.slice(0, 48);
-  const rosterKey = visibleGraduates.map((g) => `${g.id}:${g.photo_url}:${g.full_name_en}`).join('|') + `|${lang}|${bgHex}`;
+  const rosterKey =
+    visibleGraduates.map((g) => `${g.id}:${g.photo_url}:${g.full_name_en}`).join('|') +
+    `|${lang}|${bgHex}`;
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container || visibleGraduates.length === 0) return;
 
     const isSoftwareGl = detectSoftwareGl();
-    const width = container.clientWidth || 720;
-    const height = container.clientHeight || 580;
+    const width = container.clientWidth || 780;
+    const height = container.clientHeight || 640;
 
     const scene = new THREE.Scene();
     const bgColor = new THREE.Color(bgHex);
     scene.background = bgColor;
-    scene.fog = new THREE.FogExp2(bgColor.getHex(), 0.055);
+    scene.fog = new THREE.FogExp2(bgColor.getHex(), 0.052);
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
-    camera.position.set(0, 0.2, 8.8);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 80);
+    camera.position.set(0, 0.18, 8.9);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -69,7 +70,7 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.18;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
 
@@ -79,52 +80,105 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
     const envTex = attachStudioEnvironment(renderer, scene);
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-    // Studio Lighting
-    const hemi = new THREE.HemisphereLight(0xd9e8ff, 0x16120c, 0.9);
+    // Cinema Stage Lighting
+    const hemi = new THREE.HemisphereLight(0xffe9c2, 0x10131e, 0.95);
     scene.add(hemi);
-    const keyLight = new THREE.DirectionalLight(0xfff0cc, 1.9);
-    keyLight.position.set(4, 6, 8);
+    const keyLight = new THREE.DirectionalLight(0xfff1d0, 2.2);
+    keyLight.position.set(4.5, 6.5, 8.5);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(new THREE.Color(accentRef.current), 1.4);
-    rimLight.position.set(-5, -2, -5);
+    const rimLight = new THREE.DirectionalLight(new THREE.Color(accentRef.current), 1.65);
+    rimLight.position.set(-5.5, -1.5, -5.5);
     scene.add(rimLight);
+    const spotPoint = new THREE.PointLight(new THREE.Color(accentRef.current), 2.2, 14, 1.4);
+    spotPoint.position.set(0, 1.2, 3.8);
+    scene.add(spotPoint);
 
     // Helix Constants
-    const RADIUS = 3.6;
+    const RADIUS = 3.75;
     const ANGLE_STEP = 0.56;
-    const PITCH_Y = 0.95;
+    const PITCH_Y = 0.98;
 
-    // Continuous Brushed-Gold 3D Helical Spine
-    const spinePoints: THREE.Vector3[] = [];
-    const spineSteps = 120;
-    for (let i = -24; i <= spineSteps; i++) {
-      const t = i * 0.25;
-      const theta = t * ANGLE_STEP;
-      const dir = isRtlRef.current ? -1 : 1;
-      spinePoints.push(
-        new THREE.Vector3(dir * Math.sin(theta) * (RADIUS - 0.55), t * PITCH_Y - 12, (Math.cos(theta) - 1) * (RADIUS - 0.55))
-      );
-    }
-    const spineCurve = new THREE.CatmullRomCurve3(spinePoints);
-    const spineGeo = new THREE.TubeGeometry(spineCurve, 180, 0.024, 8, false);
+    const goldColor = new THREE.Color(accentRef.current);
     const goldMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(accentRef.current),
-      metalness: 0.92,
-      roughness: 0.22,
-      clearcoat: 0.6,
+      color: goldColor,
+      metalness: 0.95,
+      roughness: 0.2,
+      clearcoat: 0.65,
     });
-    const spineMesh = new THREE.Mesh(spineGeo, goldMat);
-    scene.add(spineMesh);
+    const satinGoldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf7e3a1,
+      metalness: 0.88,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.65,
+    });
 
-    // Composite 3-Part 3D Framed Portrait Cards
-    const frameGeo = new THREE.BoxGeometry(2.14, 2.66, 0.08);
-    const backingMat = new THREE.MeshStandardMaterial({
-      color: 0x121622,
-      metalness: 0.45,
-      roughness: 0.45,
+    // Twin Braided Brushed-Gold 3D Helical Spine Rails
+    const buildHelixRail = (radiusOffset: number, phaseOffset: number, tubeRadius: number, mat: THREE.Material) => {
+      const pts: THREE.Vector3[] = [];
+      for (let i = -24; i <= 120; i++) {
+        const t = i * 0.25;
+        const theta = t * ANGLE_STEP + phaseOffset;
+        const dir = isRtlRef.current ? -1 : 1;
+        pts.push(
+          new THREE.Vector3(
+            dir * Math.sin(theta) * (RADIUS + radiusOffset),
+            t * PITCH_Y - 12,
+            (Math.cos(theta) - 1) * (RADIUS + radiusOffset)
+          )
+        );
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const geo = new THREE.TubeGeometry(curve, 180, tubeRadius, 8, false);
+      const mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+      return { geo, mesh };
+    };
+
+    const railPrimary = buildHelixRail(-0.62, 0, 0.024, goldMat);
+    const railSecondary = buildHelixRail(-0.85, 0.32, 0.012, satinGoldMat);
+
+    // Architectural Focal Halo Ring framing the active centered portrait
+    const focalHaloGeo = new THREE.TorusGeometry(2.15, 0.016, 12, 96);
+    const focalHaloMat = new THREE.MeshBasicMaterial({
+      color: goldColor,
+      transparent: true,
+      opacity: 0.35,
     });
-    const trimGeo = new THREE.BoxGeometry(2.22, 2.74, 0.05);
-    const faceGeo = new THREE.PlaneGeometry(2.04, 2.55);
+    const focalHalo = new THREE.Mesh(focalHaloGeo, focalHaloMat);
+    focalHalo.position.set(0, 0, 0.55);
+    scene.add(focalHalo);
+
+    // Subtle Stage Floor Concentric Gold Rings
+    const floorRingGeo1 = new THREE.TorusGeometry(3.4, 0.014, 10, 96);
+    const floorRing1 = new THREE.Mesh(floorRingGeo1, satinGoldMat);
+    floorRing1.rotation.x = Math.PI / 2;
+    floorRing1.position.set(0, -3.15, -1.8);
+    scene.add(floorRing1);
+
+    // Subtle Volumetric Overhead Stage Cone
+    const coneGeo = new THREE.ConeGeometry(3.2, 8.8, 32, 1, true);
+    const coneMat = new THREE.MeshBasicMaterial({
+      color: goldColor,
+      transparent: true,
+      opacity: 0.036,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const coneMesh = new THREE.Mesh(coneGeo, coneMat);
+    coneMesh.position.set(0, 1.4, 0.4);
+    scene.add(coneMesh);
+
+    // Composite 3-Part 3D Museum Portrait Frames
+    const frameGeo = new THREE.BoxGeometry(2.2, 2.74, 0.075);
+    const backingMat = new THREE.MeshStandardMaterial({
+      color: 0x0e111b,
+      metalness: 0.42,
+      roughness: 0.42,
+    });
+    const trimGeo = new THREE.BoxGeometry(2.26, 2.8, 0.042);
+    const faceGeo = new THREE.PlaneGeometry(2.12, 2.65);
 
     const spiralGroup = new THREE.Group();
     scene.add(spiralGroup);
@@ -149,13 +203,13 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
       texturesToDispose.push(tex);
       const faceMat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.32,
-        metalness: 0.12,
+        roughness: 0.28,
+        metalness: 0.08,
       });
       materialsToDispose.push(faceMat);
 
       const face = new THREE.Mesh(faceGeo, faceMat);
-      face.position.z = 0.045;
+      face.position.z = 0.044;
       face.userData = { index: idx };
       face.layers.enable(1);
       cardGroup.add(face);
@@ -166,14 +220,14 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
     });
 
     // Ambient Instanced Champagne Dust
-    const dustCount = 90;
-    const dustGeo = new THREE.OctahedronGeometry(0.028, 0);
+    const dustCount = 110;
+    const dustGeo = new THREE.OctahedronGeometry(0.026, 0);
     const dustMat = new THREE.MeshStandardMaterial({
-      color: 0xf7e3a1,
-      emissive: new THREE.Color(accentRef.current),
-      emissiveIntensity: 0.45,
+      color: 0xfaf0ca,
+      emissive: goldColor,
+      emissiveIntensity: 0.55,
       metalness: 0.85,
-      roughness: 0.25,
+      roughness: 0.22,
     });
     const dustMesh = new THREE.InstancedMesh(dustGeo, dustMat, dustCount);
     dustMesh.frustumCulled = false;
@@ -181,10 +235,10 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
 
     const dustSeeds = Array.from({ length: dustCount }, () => ({
       a: Math.random() * Math.PI * 2,
-      r: 2.2 + Math.random() * 5.2,
+      r: 2.0 + Math.random() * 5.6,
       y: -5 + Math.random() * 10,
-      s: 0.08 + Math.random() * 0.22,
-      sz: 0.5 + Math.random() * 1.1,
+      s: 0.07 + Math.random() * 0.2,
+      sz: 0.45 + Math.random() * 1.15,
     }));
 
     if (!isSoftwareGl) {
@@ -202,18 +256,20 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
       isDragging = true;
       dragMoved = false;
       dragStartX = e.clientX;
+      renderer.domElement.style.cursor = 'grabbing';
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (!isDragging) return;
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) dragMoved = true;
-      dragOffset = THREE.MathUtils.clamp(-dx * 0.0085, -3.2, 3.2);
+      dragOffset = THREE.MathUtils.clamp(-dx * 0.0085, -3.5, 3.5);
     };
 
     const onPointerUp = (e: PointerEvent) => {
       if (isDragging) {
         isDragging = false;
+        renderer.domElement.style.cursor = 'grab';
         if (dragMoved && Math.abs(dragOffset) > 0.35) {
           const next = THREE.MathUtils.clamp(
             Math.round(activeIndexRef.current + dragOffset),
@@ -260,8 +316,8 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
     dom.addEventListener('wheel', onWheel, { passive: false });
 
     const onResize = () => {
-      const w = container.clientWidth || 720;
-      const h = container.clientHeight || 580;
+      const w = container.clientWidth || 780;
+      const h = container.clientHeight || 640;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -279,11 +335,10 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
       const t = clock.getElapsedTime();
 
       const targetProgress = activeIndexRef.current + dragOffset;
-      smoothProgress = THREE.MathUtils.damp(smoothProgress, targetProgress, 5.4, dt);
+      smoothProgress = THREE.MathUtils.damp(smoothProgress, targetProgress, 5.2, dt);
 
       const dir = isRtlRef.current ? -1 : 1;
 
-      // Position every graduate frame on the 3D helix relative to active focus
       for (let i = 0; i < cardGroups.length; i++) {
         const delta = i - smoothProgress;
         const absD = Math.abs(delta);
@@ -302,25 +357,32 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
 
         card.position.set(x, y, z);
 
-        // Gently angle cards toward the auditorium viewer with active card dead-on
         const focusWeight = Math.max(0, 1 - absD * 0.45);
-        card.rotation.y = -dir * Math.sin(theta) * 0.58;
-        card.rotation.x = delta * 0.04;
-        const scale = 0.72 + focusWeight * 0.46;
+        card.rotation.y = -dir * Math.sin(theta) * 0.56;
+        card.rotation.x = delta * 0.036;
+        const scale = 0.72 + focusWeight * 0.48;
         card.scale.setScalar(scale);
 
-        // Push active card slightly forward into spotlight
-        card.position.z += focusWeight * 1.15;
+        // Bring focused card gently forward into the golden halo spotlight
+        card.position.z += focusWeight * 1.28;
       }
 
-      // Subtle helical spine drift
-      spineMesh.position.y = (smoothProgress % 4) * PITCH_Y;
+      railPrimary.mesh.position.y = (smoothProgress % 4) * PITCH_Y;
+      railSecondary.mesh.position.y = (smoothProgress % 4) * PITCH_Y;
+
+      focalHalo.rotation.z = t * 0.14;
+      focalHalo.scale.setScalar(1 + Math.sin(t * 1.4) * 0.025);
+      floorRing1.rotation.z = -t * 0.08;
 
       for (let i = 0; i < dustCount; i++) {
         const d = dustSeeds[i];
         const a = d.a + t * d.s;
-        _dummy.position.set(Math.cos(a) * d.r, d.y + Math.sin(t + i) * 0.25, Math.sin(a) * d.r - 2);
-        _dummy.rotation.set(t * 0.5 + i, t * 0.3, 0);
+        _dummy.position.set(
+          Math.cos(a) * d.r,
+          d.y + Math.sin(t + i) * 0.28,
+          Math.sin(a) * d.r - 2
+        );
+        _dummy.rotation.set(t * 0.45 + i, t * 0.3, 0);
         _dummy.scale.setScalar(d.sz);
         _dummy.updateMatrix();
         dustMesh.setMatrixAt(i, _dummy.matrix);
@@ -350,12 +412,19 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
       dom.removeEventListener('wheel', onWheel);
       window.removeEventListener('resize', onResize);
 
-      spineGeo.dispose();
+      railPrimary.geo.dispose();
+      railSecondary.geo.dispose();
+      focalHaloGeo.dispose();
+      focalHaloMat.dispose();
+      floorRingGeo1.dispose();
+      coneGeo.dispose();
+      coneMat.dispose();
       frameGeo.dispose();
       trimGeo.dispose();
       faceGeo.dispose();
       dustGeo.dispose();
       goldMat.dispose();
+      satinGoldMat.dispose();
       backingMat.dispose();
       dustMat.dispose();
       materialsToDispose.forEach((m) => m.dispose());
@@ -366,11 +435,17 @@ export const Spiral3DCanvas: React.FC<Spiral3DCanvasProps> = ({
   }, [rosterKey]);
 
   return (
-    <div className="relative w-full h-[540px] xl:h-[620px] rounded-2xl overflow-hidden hairline-gold bg-[#090C14]">
+    <div className="relative cinema-frame-corners w-full h-[580px] xl:h-[660px] rounded-xl overflow-hidden hairline-gold bg-[#07090F]">
       <div ref={mountRef} className="w-full h-full" />
-      <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-lg bg-[#090C14]/85 border border-white/10 text-xs text-[#B4BDD0] whitespace-nowrap">
+      <div className="pointer-events-none absolute top-5 inset-x-6 flex items-center justify-between text-[11px] font-mono-tabular text-[#D4AF37]/85 tracking-wider">
+        <span>{lang === 'ar' ? 'الحلزون ثلاثي الأبعاد' : '3D HELICAL ARCHIVE'}</span>
+        <span>
+          {String(activeIndex + 1).padStart(2, '0')} / {String(graduates.length).padStart(2, '0')}
+        </span>
+      </div>
+      <div className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-[#07090F]/80 backdrop-blur-sm border border-white/10 text-[11px] text-[#B4BDD0] whitespace-nowrap tracking-wide">
         {lang === 'ar'
-          ? 'اسحب للتدوير ثلاثي الأبعاد • مرّر العجلة أو انقر أي بورتريه للتركيز'
+          ? 'اسحب للتدوير ثلاثي الأبعاد · مرّر العجلة أو انقر أي بورتريه للتركيز'
           : 'Drag to orbit 3D helix · Scroll or click any portrait to spotlight'}
       </div>
     </div>

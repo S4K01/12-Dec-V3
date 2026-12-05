@@ -29,8 +29,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({ onNaviga
   );
 
   const zoneMap = useMemo(() => {
-    const map = new Map(state.animations.map((a) => [a.section_key, a]));
-    return map;
+    return new Map(state.animations.map((a) => [a.section_key, a]));
   }, [state.animations]);
 
   const handleJumpToGraduate = (gradId: number) => {
@@ -50,45 +49,45 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({ onNaviga
         />
       )}
 
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+      {/* Strict 3-Zone Architectural Top Bar Contract */}
+      <header className="w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-md">
         <div className="stage-container flex items-center justify-between gap-8 py-4">
           <a
             href="#section-mosaic"
-            className="font-display text-xl font-bold tracking-tight text-[var(--gold-400)] whitespace-nowrap shrink-0"
+            className="font-display text-xl font-bold tracking-wider text-[var(--gold-400)] whitespace-nowrap shrink-0"
           >
             {state.settings.brand_mark}
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]">
             <a
               href="#section-mosaic"
-              className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
+              className="py-1 border-b border-transparent hover:border-[var(--gold-400)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
             >
-              {lang === 'ar' ? 'الفسيفساء' : 'Mosaic'}
+              {lang === 'ar' ? 'الدفعة' : 'Class'}
             </a>
             <a
               href="#section-stage"
-              className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
+              className="py-1 border-b border-transparent hover:border-[var(--gold-400)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
             >
               {lang === 'ar' ? 'المنصة 3D' : 'Stage 3D'}
             </a>
             <a
               href="#section-faculty"
-              className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
+              className="py-1 border-b border-transparent hover:border-[var(--gold-400)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
             >
               {lang === 'ar' ? 'الأساتذة' : 'Faculty'}
             </a>
             <a
               href="#section-horizons"
-              className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
+              className="py-1 border-b border-transparent hover:border-[var(--gold-400)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
             >
-              {lang === 'ar' ? 'الآفاق' : 'Horizons'}
+              {lang === 'ar' ? 'المسارات' : 'Paths'}
             </a>
             <button
               type="button"
               onClick={() => onNavigateRoute('/stage-controller')}
-              className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="py-1 border-b border-transparent hover:border-[var(--gold-400)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {lang === 'ar' ? 'التحكم المباشر' : 'Live Deck'}
             </button>
@@ -98,7 +97,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({ onNaviga
             <button
               type="button"
               onClick={() => onNavigateRoute('/admin')}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-gold-solid transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-semibold bg-gold-solid whitespace-nowrap shrink-0 cursor-pointer"
             >
               {lang === 'ar' ? 'استوديو الإدارة' : 'Admin Studio'}
             </button>

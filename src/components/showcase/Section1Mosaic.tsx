@@ -11,6 +11,7 @@ import type {
 import { THEME_PALETTES } from '../../data/seedData';
 import { computeBalancedMosaic } from '../../lib/mosaicMath';
 import { animateElementsWithPreset, animateZoneOnScroll } from '../../lib/gsapMotion';
+import { EDITORIAL_MEDIA } from '../../lib/editorialMedia';
 import { HeroMonolith3D } from '../three/HeroMonolith3D';
 
 interface Section1MosaicProps {
@@ -114,19 +115,17 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
     return out;
   }, [filteredGraduates, geometry]);
 
-  // GSAP Hero Entrance
   useEffect(() => {
     return animateZoneOnScroll(sectionRef.current, '[data-hero-anim]', heroZone, isRtl);
   }, [heroZone, isRtl]);
 
-  // GSAP Mosaic Cascade when filter or batch changes
   useEffect(() => {
     if (!gridContainerRef.current || !mosaicZone?.enabled) return;
     const cards = gridContainerRef.current.querySelectorAll('[data-mosaic-tile]');
     if (!cards.length) return;
     const tween = animateElementsWithPreset(cards, mosaicZone.preset_key, {
       durationMs: mosaicZone.duration_ms,
-      staggerMs: Math.min(mosaicZone.stagger_ms, 28),
+      staggerMs: Math.min(mosaicZone.stagger_ms, 26),
       intensity: mosaicZone.intensity,
       easing: mosaicZone.easing,
       isRtl,
@@ -136,21 +135,50 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
     };
   }, [activeDept, expandedBatches, searchQuery, mosaicZone, isRtl]);
 
-  const activePaletteInfo = THEME_PALETTES.find((p) => p.key === settings.active_palette) || THEME_PALETTES[0];
+  const activePaletteInfo =
+    THEME_PALETTES.find((p) => p.key === settings.active_palette) || THEME_PALETTES[0];
+
+  const marqueeItems = useMemo(() => {
+    const deptCount = departments.filter((d) => d.is_visible).length;
+    const base =
+      lang === 'ar'
+        ? [
+            settings.brand_mark,
+            `دفعة ${settings.class_year}`,
+            settings.college_ar,
+            `${visibleRoster.length} خريجاً وخريجة`,
+            `${deptCount} أقسام علمية`,
+            settings.ceremony_date_ar,
+          ]
+        : [
+            settings.brand_mark,
+            `Class of ${settings.class_year}`,
+            settings.college_en,
+            `${visibleRoster.length} Graduates`,
+            `${deptCount} Academic Departments`,
+            settings.ceremony_date_en,
+          ];
+    return [...base, ...base, ...base, ...base];
+  }, [settings, departments, visibleRoster.length, lang]);
 
   return (
-    <section ref={sectionRef} id="section-mosaic" className="relative pt-10 pb-24 border-b border-[var(--border-hairline)]">
-      <div className="stage-container">
-        {/* Split-Screen Monumental Hero (Left Copy + Right Three.js 3D Monolith) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-10">
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+    <section
+      ref={sectionRef}
+      id="section-mosaic"
+      className="relative stage-atmosphere border-b border-[var(--border-hairline)]"
+    >
+      {/* MONUMENTAL CINEMA HERO */}
+      <div className="stage-container pt-12 pb-16 lg:pt-16 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Typographic Column */}
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between py-2">
             <div>
               <div
                 data-hero-anim
-                className="text-xs font-medium tracking-wider text-[var(--gold-300)] mb-4"
+                className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wider text-[var(--gold-300)] mb-6"
               >
-                {lang === 'ar' ? settings.college_ar : settings.college_en}
-                <span className="mx-2 text-[var(--text-muted)]" aria-hidden="true">·</span>
+                <span>{lang === 'ar' ? settings.college_ar : settings.college_en}</span>
+                <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
                 <span className="text-[var(--text-secondary)]">
                   {lang === 'ar' ? settings.university_ar : settings.university_en}
                 </span>
@@ -158,7 +186,7 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
 
               <h1
                 data-hero-anim
-                className="font-display font-bold text-[clamp(2.25rem,4.1vw,4.15rem)] leading-[1.12] tracking-tight text-[var(--text-primary)] mb-5"
+                className="font-display font-bold text-[clamp(2.5rem,4.5vw,4.55rem)] leading-[1.08] tracking-tight text-[var(--text-primary)] mb-6"
                 style={{ textWrap: 'balance' }}
               >
                 {lang === 'ar' ? settings.ceremony_title_ar : settings.ceremony_title_en}
@@ -166,18 +194,18 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
 
               <p
                 data-hero-anim
-                className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mb-8"
+                className="text-base sm:text-lg text-[var(--text-secondary)] leading-[1.7] max-w-xl mb-10"
               >
                 {lang === 'ar' ? settings.sec1_sub_ar : settings.sec1_sub_en}
               </p>
 
-              {/* Ceremony Metadata Bar (Zero-Pill Clean Editorial) */}
+              {/* Editorial Ceremony Ledger (Hairline Rules, Zero Boxes) */}
               <div
                 data-hero-anim
-                className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-5 border-y border-[var(--border-hairline)] mb-8"
+                className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-[var(--border-hairline)] mb-10"
               >
                 <div>
-                  <div className="text-xs text-[var(--text-muted)] mb-1">
+                  <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">
                     {lang === 'ar' ? 'تاريخ الحفل' : 'Ceremony Date'}
                   </div>
                   <div className="text-sm font-semibold text-[var(--text-primary)]">
@@ -185,16 +213,16 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-muted)] mb-1">
-                    {lang === 'ar' ? 'المقر والقاعة' : 'Grand Venue'}
+                  <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">
+                    {lang === 'ar' ? 'المكان' : 'Venue'}
                   </div>
                   <div className="text-sm font-semibold text-[var(--text-primary)]">
                     {lang === 'ar' ? settings.venue_ar : settings.venue_en}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-muted)] mb-1">
-                    {lang === 'ar' ? 'الدفعة الرسمية' : 'Official Cohort'}
+                  <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">
+                    {lang === 'ar' ? 'الدفعة' : 'Class'}
                   </div>
                   <div className="text-sm font-semibold text-[var(--gold-300)] font-mono-tabular">
                     {settings.brand_mark} · {settings.class_year}
@@ -203,137 +231,146 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
               </div>
             </div>
 
-            {/* Hero Workspace Controls Bar (Stage Launch + Palette + Language) */}
-            <div data-hero-anim className="flex flex-wrap items-center gap-3">
+            {/* Restrained Primary Focal CTA Pair (Single Dominant Action) */}
+            <div data-hero-anim className="flex flex-wrap items-center gap-4">
               <a
                 href="#section-stage"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-gold-solid transition-all whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold bg-gold-solid whitespace-nowrap shrink-0"
               >
-                <span>{lang === 'ar' ? 'استعراض الحلزون ثلاثي الأبعاد' : 'Explore 3D Stage'}</span>
+                <span>{lang === 'ar' ? 'استعراض الطلاب (3D)' : 'Explore 3D Stage'}</span>
                 <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
               </a>
 
               <button
                 type="button"
                 onClick={() => onNavigateRoute('/stage')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium surface-elevated text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-sm font-medium border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--gold-400)] hover:text-[var(--gold-300)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>{lang === 'ar' ? 'شاشة البروجكتور' : 'Projector Screen'}</span>
+                <span>{lang === 'ar' ? 'شاشة العرض الكاملة' : 'Open Projector Screen'}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[var(--gold-400)]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigateRoute('/stage-controller')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium surface-elevated text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>{lang === 'ar' ? 'وحدة التحكم المباشر' : 'Operator Deck'}</span>
-              </button>
-
-              <select
-                value={settings.active_palette}
-                onChange={(e) => onSelectPalette(e.target.value as PaletteKey)}
-                aria-label="Theme Palette"
-                className="px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--gold-400)] cursor-pointer"
-              >
-                {THEME_PALETTES.map((p) => (
-                  <option key={p.key} value={p.key}>
-                    {lang === 'ar' ? p.name_ar : p.name_en}
-                  </option>
-                ))}
-              </select>
-
-              <button
-                type="button"
-                onClick={() => onSelectLang(lang === 'ar' ? 'en' : 'ar')}
-                className="px-3.5 py-2.5 rounded-lg text-xs font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--gold-400)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {lang === 'ar' ? 'English (LTR)' : 'العربية (RTL)'}
               </button>
             </div>
           </div>
 
-          {/* Right Column: Live Three.js 3D Monolith Ceremony Crest */}
-          <div className="lg:col-span-5 relative rounded-2xl surface-panel overflow-hidden min-h-[400px] lg:min-h-[460px] flex flex-col">
-            <HeroMonolith3D
-              accentHex={activePaletteInfo.accent}
-              canvasHex={activePaletteInfo.canvas}
-              className="flex-1"
+          {/* Right Column: Full-Height Cinema Auditorium + Live Three.js 3D Mortarboard Sculpture */}
+          <div className="lg:col-span-6 xl:col-span-6 relative cinema-frame-corners rounded-2xl overflow-hidden hairline-gold min-h-[460px] lg:min-h-[540px] bg-[#06070B] flex flex-col">
+            {/* Atmospheric Grand Auditorium Hall Photograph blended softly behind WebGL */}
+            <img
+              src={EDITORIAL_MEDIA.auditoriumHall}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105 pointer-events-none select-none"
             />
-            <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)]">
-              <span className="font-mono-tabular text-[var(--gold-300)]">
-                {settings.brand_mark} · {settings.class_year}
-              </span>
-              <span>
-                {lang === 'ar' ? 'منصة ثلاثية الأبعاد تفاعلية' : 'Interactive WebGL Ceremony Crest'}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 42%, rgba(212,175,55,0.08) 0%, rgba(6,7,11,0.58) 65%, rgba(6,7,11,0.92) 100%)',
+              }}
+            />
+
+            <div className="relative z-10 flex-1">
+              <HeroMonolith3D
+                accentHex={activePaletteInfo.accent}
+                canvasHex={activePaletteInfo.canvas}
+                className="h-full"
+              />
+            </div>
+
+            {/* Minimal Floating Caption */}
+            <div className="pointer-events-none absolute bottom-5 inset-x-7 z-20 flex items-center justify-between text-[11px] font-mono-tabular text-[#D4AF37]/85 tracking-wider">
+              <span>{settings.brand_mark} · CLASS OF {settings.class_year}</span>
+              <span className="text-[#B4BDD0]">
+                {lang === 'ar' ? 'حفل التخرج' : 'GRADUATION STAGE'}
               </span>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Full-Width 4-Column Architectural KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--border-hairline)] border border-[var(--border-hairline)] rounded-xl overflow-hidden mb-16">
-          <div className="bg-[var(--bg-surface)] px-6 py-5">
-            <div className="text-xs text-[var(--text-muted)] mb-1">
-              {lang === 'ar' ? 'إجمالي الخريجين' : 'Graduating Cohort'}
+      {/* EDITORIAL MARQUEE DIVIDER RIBBON */}
+      <div className="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 py-3.5 overflow-hidden select-none">
+        <div className="marquee-track items-center gap-10 text-xs tracking-[0.18em] text-[var(--text-secondary)]">
+          {marqueeItems.map((item, i) => (
+            <span key={i} className="inline-flex items-center gap-10 whitespace-nowrap">
+              <span className={i % 6 === 0 ? 'font-display font-semibold text-[var(--gold-400)]' : ''}>
+                {item}
+              </span>
+              <span className="text-[var(--gold-400)]/55" aria-hidden="true">◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* FULL-WIDTH KPI LEDGER */}
+      <div className="stage-container pt-14 pb-24">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--border-hairline)] pb-12 mb-14 gap-y-8 gap-x-6">
+          <div className="lg:pe-6 lg:border-e border-[var(--border-hairline)]">
+            <div className="text-xs text-[var(--text-muted)] mb-2">
+              {lang === 'ar' ? 'عدد الخريجين' : 'Graduates'}
             </div>
-            <div className="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-primary)] tabular-nums">
               {visibleRoster.length}
             </div>
           </div>
-          <div className="bg-[var(--bg-surface)] px-6 py-5">
-            <div className="text-xs text-[var(--text-muted)] mb-1">
-              {lang === 'ar' ? 'الأقسام العلمية' : 'Academic Departments'}
+
+          <div className="lg:px-6 lg:border-e border-[var(--border-hairline)]">
+            <div className="text-xs text-[var(--text-muted)] mb-2">
+              {lang === 'ar' ? 'الأقسام' : 'Departments'}
             </div>
-            <div className="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-primary)] tabular-nums">
               {departments.filter((d) => d.is_visible).length}
             </div>
           </div>
-          <div className="bg-[var(--bg-surface)] px-6 py-5">
-            <div className="text-xs text-[var(--text-muted)] mb-1">
-              {lang === 'ar' ? 'هندسة الفسيفساء الحية' : 'Live Mosaic Geometry'}
+
+          <div className="lg:px-6 lg:border-e border-[var(--border-hairline)]">
+            <div className="text-xs text-[var(--text-muted)] mb-2">
+              {lang === 'ar' ? 'توزيع الشبكة' : 'Grid Layout'}
             </div>
-            <div className="text-2xl sm:text-3xl font-mono-tabular font-bold text-[var(--gold-400)]">
-              {geometry.columns} × {geometry.rows}
-              <span className="text-xs font-normal text-[var(--text-muted)] mx-2">
-                ({geometry.tileWidth}×{geometry.tileHeight}px)
+            <div className="text-3xl sm:text-4xl font-mono-tabular font-semibold text-[var(--gold-400)]">
+              {geometry.columns}×{geometry.rows}
+              <span className="text-xs font-normal text-[var(--text-muted)] ms-2">
+                {geometry.tileWidth}×{geometry.tileHeight}px
               </span>
             </div>
           </div>
-          <div className="bg-[var(--bg-surface)] px-6 py-5">
-            <div className="text-xs text-[var(--text-muted)] mb-1">
-              {lang === 'ar' ? 'هيئة التدريس المكرّمة' : 'Honored Faculty'}
-            </div>
-            <div className="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)] tabular-nums">
-              {facultyCount}
+
+          <div className="lg:ps-6 flex flex-col justify-between gap-3">
+            <div>
+              <div className="text-xs text-[var(--text-muted)] mb-2">
+                {lang === 'ar' ? 'هيئة التدريس' : 'Faculty'}
+              </div>
+              <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-primary)] tabular-nums">
+                {facultyCount}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Section 1 Mosaic Toolbar */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-8">
+        {/* Section 1 Gallery Header & Filter Controls */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="text-xs font-medium text-[var(--gold-400)] mb-1.5">
-              01. {lang === 'ar' ? 'فسيفساء الدفعة المتوازنة رياضياً' : 'Mathematically Balanced Cohort Mosaic'}
+            <div className="text-xs font-medium tracking-wider text-[var(--gold-400)] mb-2">
+              01. {lang === 'ar' ? 'صور الدفعة' : 'Class Portraits'}
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+            <h2
+              className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]"
+              style={{ textWrap: 'balance' }}
+            >
               {lang === 'ar' ? settings.sec1_title_ar : settings.sec1_title_en}
             </h2>
-            <p className="text-sm text-[var(--text-muted)] mt-1 tabular-nums">
+            <p className="text-sm text-[var(--text-muted)] mt-2 tabular-nums">
               {lang === 'ar'
-                ? `عرض ${geometry.visibleCount} من أصل ${filteredGraduates.length} خريج وخريجة`
-                : `Showing ${geometry.visibleCount} of ${filteredGraduates.length} graduates`}
-              {geometry.orphanBalanced
-                ? lang === 'ar'
-                  ? ' · تم تفعيل موازنة الصف الأخير تلقائياً'
-                  : ' · Last-row orphan balancer active'
-                : ''}
+                ? `عرض ${geometry.visibleCount} من أصل ${filteredGraduates.length} طالب`
+                : `Showing ${geometry.visibleCount} of ${filteredGraduates.length} students`}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
@@ -341,11 +378,12 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                   setSearchQuery(e.target.value);
                   setExpandedBatches(0);
                 }}
-                placeholder={lang === 'ar' ? 'ابحث بالاسم أو رقم المسرح...' : 'Search name, project, or stage #...'}
-                className="ps-9 pe-4 py-2 rounded-lg text-sm bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--gold-400)] w-64"
+                placeholder={lang === 'ar' ? 'ابحث بالاسم أو رقم المسرح...' : 'Search name, project, or #...'}
+                className="ps-10 pe-4 py-2 rounded-lg text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--gold-400)] w-60"
               />
             </div>
 
+            {/* Clean Segmented Department Filter */}
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
               <button
                 type="button"
@@ -373,7 +411,7 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {lang === 'ar' ? 'الأوائل والشرف' : 'Honors'}
+                {lang === 'ar' ? 'الأوائل' : 'Honors'}
               </button>
               {departments
                 .filter((d) => d.is_visible)
@@ -395,13 +433,35 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                   </button>
                 ))}
             </div>
+
+            {/* Subtle Ambience Palette & Language Switcher (Workspace Toolbar, Not Hero Clutter) */}
+            <select
+              value={settings.active_palette}
+              onChange={(e) => onSelectPalette(e.target.value as PaletteKey)}
+              aria-label="Theme Palette"
+              className="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] focus:outline-none focus:border-[var(--gold-400)] cursor-pointer"
+            >
+              {THEME_PALETTES.map((p) => (
+                <option key={p.key} value={p.key}>
+                  {lang === 'ar' ? p.name_ar : p.name_en}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() => onSelectLang(lang === 'ar' ? 'en' : 'ar')}
+              className="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {lang === 'ar' ? 'EN' : 'العربية'}
+            </button>
           </div>
         </div>
 
-        {/* Mathematically Balanced Rows (Zero Orphan Dangling Cards) */}
+        {/* Mathematically Balanced Museum Gallery Rows */}
         <div ref={gridContainerRef} className="w-full space-y-4">
           {rowsData.length === 0 ? (
-            <div className="surface-panel rounded-xl py-16 text-center text-[var(--text-muted)]">
+            <div className="border-y border-[var(--border-hairline)] py-20 text-center text-[var(--text-muted)]">
               {lang === 'ar' ? 'لا يوجد خريجون مطابقون لنتيجة البحث الحالية.' : 'No graduates match the current filter.'}
             </div>
           ) : (
@@ -424,33 +484,42 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                       data-mosaic-tile
                       onClick={() => setModalGraduate(grad)}
                       style={{ height: `${geometry.tileHeight}px` }}
-                      className="group relative rounded-xl overflow-hidden text-start bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-400)] cursor-pointer"
+                      className={`gallery-card group relative rounded-xl overflow-hidden text-start bg-[var(--bg-surface)] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-400)] cursor-pointer ${
+                        grad.is_valedictorian
+                          ? 'border-[var(--border-strong)]'
+                          : 'border-[var(--border-hairline)]'
+                      }`}
                     >
                       <img
                         src={grad.photo_url}
                         alt={name}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         style={{ objectPosition: `${grad.focal_x}% ${grad.focal_y}%` }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
 
-                      <div className="absolute inset-x-0 bottom-0 p-3.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono-tabular text-[var(--gold-300)] mb-1">
-                          <span>#{grad.stage_number}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{grad.department_code}</span>
-                          {grad.is_valedictorian && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-[#FAF0CA]">
-                                {lang === 'ar' ? 'الأول' : 'Valedictorian'}
-                              </span>
-                            </>
-                          )}
+                      {/* Measured Scrim: protects legibility without crushing the upper portrait */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#05060A]/95 via-[#05060A]/30 to-[#05060A]/10" />
+
+                      {/* Clean unboxed top index */}
+                      <div className="absolute top-3 inset-x-3.5 flex items-center justify-between text-[11px] font-mono-tabular">
+                        <span className="text-[#F4DF96] drop-shadow">
+                          #{grad.stage_number} · {grad.department_code}
+                        </span>
+                        {grad.is_valedictorian && (
+                          <span className="text-[#FAF0CA] tracking-wide font-semibold">
+                            {lang === 'ar' ? 'الأول' : 'Valedictorian'}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Crisp museum plate caption at base */}
+                      <div className="absolute inset-x-0 bottom-0 p-4">
+                        <div className="font-display text-base font-bold text-white truncate leading-snug">
+                          {name}
                         </div>
-                        <div className="text-sm font-semibold text-white truncate">{name}</div>
-                        <div className="text-xs text-white/70 truncate mt-0.5">{spec}</div>
+                        <div className="text-xs text-white/75 truncate mt-0.5">{spec}</div>
                       </div>
                     </button>
                   );
@@ -460,13 +529,13 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
           )}
         </div>
 
-        {/* Progressive "See More" & Jump to Section 2 */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        {/* Progressive "See More" & Stage Jump */}
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
           {geometry.seeMoreRequired && (
             <button
               type="button"
               onClick={() => setExpandedBatches((b) => b + 1)}
-              className="px-6 py-3 rounded-lg text-sm font-semibold bg-gold-solid transition-all cursor-pointer tabular-nums"
+              className="px-7 py-3.5 rounded-lg text-sm font-semibold bg-gold-solid cursor-pointer tabular-nums"
             >
               {lang === 'ar'
                 ? `عرض المزيد من الخريجين (+${geometry.remainingCount})`
@@ -475,70 +544,75 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
           )}
           <a
             href="#section-stage"
-            className="px-6 py-3 rounded-lg text-sm font-medium surface-elevated text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            className="px-6 py-3.5 rounded-lg text-sm font-medium border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--gold-400)] hover:text-[var(--gold-300)] transition-colors"
           >
             {lang === 'ar' ? 'الانتقال إلى منصة التكريم ثلاثية الأبعاد' : 'Continue to 3D Stage Showcase'}
           </a>
         </div>
       </div>
 
-      {/* Quick Graduate Spotlight Modal */}
+      {/* Museum Lightbox Modal */}
       {modalGraduate && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setModalGraduate(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl surface-panel border-[var(--border-strong)] overflow-hidden shadow-2xl"
+            className="relative w-full max-w-4xl rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setModalGraduate(null)}
               aria-label="Close"
-              className="absolute top-4 end-4 z-10 w-9 h-9 rounded-lg bg-black/60 text-white hover:bg-black/90 flex items-center justify-center cursor-pointer"
+              className="absolute top-4 end-4 z-10 w-10 h-10 rounded-lg bg-black/65 text-white hover:bg-black/90 flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div className="md:col-span-5 bg-[var(--bg-input)] min-h-[280px]">
+              <div className="md:col-span-5 bg-[#06070B] min-h-[340px]">
                 <img
                   src={modalGraduate.photo_url}
                   alt={lang === 'ar' ? modalGraduate.full_name_ar : modalGraduate.full_name_en}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                   style={{ objectPosition: `${modalGraduate.focal_x}% ${modalGraduate.focal_y}%` }}
                 />
               </div>
-              <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs font-mono-tabular text-[var(--gold-400)] mb-2">
+                  <div className="text-xs font-mono-tabular text-[var(--gold-400)] tracking-wider mb-3">
                     STAGE #{modalGraduate.stage_number} · {modalGraduate.department_code} · GPA{' '}
                     {modalGraduate.gpa_value.toFixed(2)}
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-1">
+                  <h3 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight mb-2">
                     {lang === 'ar' ? modalGraduate.full_name_ar : modalGraduate.full_name_en}
                   </h3>
-                  <div className="text-sm text-[var(--gold-300)] mb-4">
+                  <div className="text-sm text-[var(--gold-300)] pb-6 border-b border-[var(--border-hairline)]">
                     {lang === 'ar' ? modalGraduate.gpa_honors_ar : modalGraduate.gpa_honors_en}
                   </div>
-                  <div className="text-xs text-[var(--text-muted)] mb-1">
-                    {lang === 'ar' ? 'مشروع التخرج' : 'Capstone Project'}
+
+                  <div className="py-6 border-b border-[var(--border-hairline)]">
+                    <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">
+                      {lang === 'ar' ? 'مشروع التخرج' : 'Capstone Project'}
+                    </div>
+                    <div className="text-lg font-semibold text-[var(--text-primary)] mb-2">
+                      {lang === 'ar' ? modalGraduate.project_title_ar : modalGraduate.project_title_en}
+                    </div>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {lang === 'ar' ? modalGraduate.project_summary_ar : modalGraduate.project_summary_en}
+                    </p>
                   </div>
-                  <div className="text-base font-semibold text-[var(--text-primary)] mb-2">
-                    {lang === 'ar' ? modalGraduate.project_title_ar : modalGraduate.project_title_en}
-                  </div>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
-                    {lang === 'ar' ? modalGraduate.project_summary_ar : modalGraduate.project_summary_en}
-                  </p>
-                  <p className="text-sm italic text-[var(--text-secondary)] border-t border-[var(--border-hairline)] pt-4">
+
+                  <blockquote className="pt-6 font-display text-base italic text-[var(--text-secondary)] leading-relaxed">
                     “{lang === 'ar' ? modalGraduate.quote_ar : modalGraduate.quote_en}”
-                  </p>
+                  </blockquote>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -546,14 +620,14 @@ export const Section1Mosaic: React.FC<Section1MosaicProps> = ({
                       setModalGraduate(null);
                       onJumpToStageGraduate(gid);
                     }}
-                    className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-gold-solid cursor-pointer"
+                    className="px-6 py-3 rounded-lg text-sm font-semibold bg-gold-solid cursor-pointer"
                   >
-                    {lang === 'ar' ? 'فتح في منصة القسم الثاني (3D)' : 'Open in Section 2 Stage'}
+                    {lang === 'ar' ? 'فتح في منصة القسم الثاني (3D)' : 'Spotlight in 3D Stage'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalGraduate(null)}
-                    className="px-4 py-2.5 rounded-lg text-sm surface-elevated text-[var(--text-primary)] cursor-pointer"
+                    className="px-5 py-3 rounded-lg text-sm border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
                   >
                     {lang === 'ar' ? 'إغلاق' : 'Close'}
                   </button>

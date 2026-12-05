@@ -182,8 +182,8 @@ export type Section2BlockType =
   | 'favorite_quote'
   | 'achievement_badges'
   | 'mentor_dedication'
+  | 'custom_field_block'
   | 'custom_field_grid'
-  | 'multi_photo_strip'
   | 'custom_text_block';
 
 export interface Section2Block {
@@ -196,6 +196,8 @@ export interface Section2Block {
   is_visible: boolean;
   animation_preset: AnimationPresetKey;
   span_cols: number;
+  field_key?: string;
+  field_type?: 'text' | 'badge' | 'url' | 'paragraph';
   config: Record<string, unknown>;
 }
 
@@ -354,6 +356,7 @@ export interface UploadedMediaItem {
 }
 
 export interface PortalState {
+  schemaVersion?: number;
   settings: SiteSettings;
   departments: Department[];
   graduates: Graduate[];

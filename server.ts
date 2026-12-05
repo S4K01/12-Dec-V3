@@ -2,7 +2,7 @@ import express, { type Request, type Response } from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { createServer as createViteServer } from 'vite';
-import { createInitialPortalState } from './src/data/seedData';
+import { createInitialPortalState, PORTAL_SCHEMA_VERSION } from './src/data/seedData';
 import type { PortalState, StageLiveState } from './src/types';
 
 const PORT = Number(process.env.PORT || 3000);
@@ -16,18 +16,27 @@ function loadState(): PortalState {
     if (fs.existsSync(SNAPSHOT_FILE)) {
       const raw = fs.readFileSync(SNAPSHOT_FILE, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<PortalState>;
-      const base = createInitialPortalState();
-      return {
-        ...base,
-        ...parsed,
-        settings: { ...base.settings, ...(parsed.settings || {}) },
-        stageLive: { ...base.stageLive, ...(parsed.stageLive || {}) },
-      };
+      if ((parsed.schemaVersion || 1) >= PORTAL_SCHEMA_VERSION) {
+        const base = createInitialPortalState();
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          stageLive: { ...base.stageLive, ...(parsed.stageLive || {}) },
+        };
+      }
     }
   } catch (err) {
     console.warn('[12/DEC] Could not load persisted state, using fresh seed:', err);
   }
-  return createInitialPortalState();
+  const fresh = createInitialPortalState();
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(fresh, null, 2), 'utf-8');
+  } catch {
+    // Ignore disk write errors
+  }
+  return fresh;
 }
 
 let portalState: PortalState = loadState();

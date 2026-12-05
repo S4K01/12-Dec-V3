@@ -67,9 +67,9 @@ export function createContactShadowTexture(): THREE.CanvasTexture {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createRadialGradient(size / 2, size / 2, 10, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
-  grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.25)');
+  const grad = ctx.createRadialGradient(size / 2, size / 2, 8, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, 'rgba(0, 0, 0, 0.82)');
+  grad.addColorStop(0.5, 'rgba(0, 0, 0, 0.32)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -85,8 +85,8 @@ export function createGraduateCardTexture(
   maxAnisotropy: number,
   onImageReady?: () => void
 ): THREE.CanvasTexture {
-  const w = 512;
-  const h = 640;
+  const w = 640;
+  const h = 800;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -97,21 +97,29 @@ export function createGraduateCardTexture(
   texture.anisotropy = Math.min(8, maxAnisotropy || 1);
 
   const drawFrame = (img?: HTMLImageElement) => {
-    // Rich obsidian editorial backing
+    // Deep architectural obsidian backing
     const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-    bgGrad.addColorStop(0, '#131722');
-    bgGrad.addColorStop(1, '#07090E');
+    bgGrad.addColorStop(0, '#141824');
+    bgGrad.addColorStop(0.65, '#0A0D14');
+    bgGrad.addColorStop(1, '#06070B');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Portrait window
-    const pad = 22;
+    // Subtle warm top zenith aura
+    const topGlow = ctx.createRadialGradient(w / 2, 120, 20, w / 2, 180, 360);
+    topGlow.addColorStop(0, 'rgba(212, 175, 55, 0.14)');
+    topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Full-bleed gallery portrait window
+    const pad = 26;
     const imgW = w - pad * 2;
-    const imgH = 445;
+    const imgH = 564;
 
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(pad, pad, imgW, imgH, 12);
+    ctx.roundRect(pad, pad, imgW, imgH, 8);
     ctx.clip();
 
     if (img && img.complete && img.naturalWidth > 0) {
@@ -119,73 +127,87 @@ export function createGraduateCardTexture(
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
       const fx = (grad.focal_x ?? 50) / 100;
-      const fy = (grad.focal_y ?? 30) / 100;
+      const fy = (grad.focal_y ?? 26) / 100;
       const dx = pad + (imgW - drawW) * fx;
       const dy = pad + (imgH - drawH) * fy;
       ctx.drawImage(img, dx, dy, drawW, drawH);
     } else {
-      // Crisp monogram fallback while SVG renders
       const fallbackGrad = ctx.createLinearGradient(pad, pad, pad + imgW, pad + imgH);
-      fallbackGrad.addColorStop(0, '#1B2130');
+      fallbackGrad.addColorStop(0, '#1D2335');
       fallbackGrad.addColorStop(1, '#0B0E17');
       ctx.fillStyle = fallbackGrad;
       ctx.fillRect(pad, pad, imgW, imgH);
       ctx.fillStyle = accentHex;
-      ctx.font = '700 84px "Playfair Display", Georgia, serif';
+      ctx.font = '700 96px "Playfair Display", Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(`#${grad.stage_number}`, w / 2, pad + imgH / 2);
     }
 
-    // Subtle bottom contrast scrim
-    const scrim = ctx.createLinearGradient(0, pad + imgH - 130, 0, pad + imgH);
-    scrim.addColorStop(0, 'rgba(7, 8, 12, 0)');
-    scrim.addColorStop(1, 'rgba(7, 8, 12, 0.88)');
+    // Crisp museum bottom gradient scrim
+    const scrim = ctx.createLinearGradient(0, pad + imgH - 180, 0, pad + imgH);
+    scrim.addColorStop(0, 'rgba(6, 7, 11, 0)');
+    scrim.addColorStop(0.6, 'rgba(6, 7, 11, 0.65)');
+    scrim.addColorStop(1, 'rgba(6, 7, 11, 0.96)');
     ctx.fillStyle = scrim;
-    ctx.fillRect(pad, pad + imgH - 130, imgW, 130);
+    ctx.fillRect(pad, pad + imgH - 180, imgW, 180);
     ctx.restore();
 
-    // Inner gold hairline border around portrait
+    // Museum hairline frame & architectural corner ticks
     ctx.strokeStyle = accentHex;
-    ctx.globalAlpha = 0.55;
-    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.42;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(pad, pad, imgW, imgH, 12);
+    ctx.roundRect(pad, pad, imgW, imgH, 8);
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.9;
+    ctx.lineWidth = 2.5;
+    const tick = 22;
+    // Top-left & bottom-right L-ticks
+    ctx.beginPath();
+    ctx.moveTo(pad + 12, pad + 12 + tick);
+    ctx.lineTo(pad + 12, pad + 12);
+    ctx.lineTo(pad + 12 + tick, pad + 12);
+    ctx.moveTo(pad + imgW - 12 - tick, pad + imgH - 12);
+    ctx.lineTo(pad + imgW - 12, pad + imgH - 12);
+    ctx.lineTo(pad + imgW - 12, pad + imgH - 12 - tick);
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // Stage number & department kicker
+    // Fine gold divider rule beneath portrait
+    ctx.strokeStyle = accentHex;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, pad + imgH + 24);
+    ctx.lineTo(w - pad, pad + imgH + 24);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Stage number & department metadata line
+    const isAr = lang === 'ar';
     ctx.fillStyle = accentHex;
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
+    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = isAr ? 'right' : 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(`STAGE #${grad.stage_number}  ·  ${grad.department_code}`, pad + 8, 512);
+    const textX = isAr ? w - pad : pad;
+    const kicker = grad.is_valedictorian
+      ? `STAGE #${grad.stage_number}  ·  ${grad.department_code}  ·  ${isAr ? 'الأول على الدفعة' : 'VALEDICTORIAN'}`
+      : `STAGE #${grad.stage_number}  ·  ${grad.department_code}  ·  GPA ${grad.gpa_value.toFixed(2)}`;
+    ctx.fillText(kicker, textX, pad + imgH + 62);
 
-    // Graduate name
-    const name = lang === 'ar' ? grad.full_name_ar : grad.full_name_en;
+    // Graduate display name
+    const name = isAr ? grad.full_name_ar : grad.full_name_en;
     ctx.fillStyle = '#F9F7F2';
-    ctx.font = lang === 'ar' ? '700 30px "Cairo", sans-serif' : '700 28px "Playfair Display", Georgia, serif';
-    ctx.textAlign = lang === 'ar' ? 'right' : 'left';
-    const textX = lang === 'ar' ? w - pad - 8 : pad + 8;
-    ctx.fillText(name.slice(0, 28), textX, 558);
+    ctx.font = isAr ? '700 36px "Cairo", sans-serif' : '700 34px "Playfair Display", Georgia, serif';
+    ctx.fillText(name.slice(0, 26), textX, pad + imgH + 114);
 
-    // Honors / specialization subtitle
-    const sub = lang === 'ar' ? grad.specialization_ar : grad.specialization_en;
+    // Specialization subtitle
+    const sub = isAr ? grad.specialization_ar : grad.specialization_en;
     ctx.fillStyle = '#B4BDD0';
-    ctx.font = '500 20px "Cairo", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(sub.slice(0, 36), textX, 598);
-
-    // Valedictorian corner diamond accent
-    if (grad.is_valedictorian) {
-      ctx.fillStyle = accentHex;
-      ctx.beginPath();
-      ctx.moveTo(w - 44, 40);
-      ctx.lineTo(w - 30, 54);
-      ctx.lineTo(w - 44, 68);
-      ctx.lineTo(w - 58, 54);
-      ctx.closePath();
-      ctx.fill();
-    }
+    ctx.font = '500 22px "Cairo", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(sub.slice(0, 38), textX, pad + imgH + 154);
 
     texture.needsUpdate = true;
   };

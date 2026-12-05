@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Upload, X } from 'lucide-react';
 import type { Lang } from '../../types';
 
 interface PhotoCropModalProps {
@@ -23,11 +23,13 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [urlInput, setUrlInput] = useState(initialUrl);
   const [zoom, setZoom] = useState(1);
   const [focalX, setFocalX] = useState(initialFocalX);
   const [focalY, setFocalY] = useState(initialFocalY);
   const [hasCustomFile, setHasCustomFile] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
 
   useEffect(() => {
     setUrlInput(initialUrl);
@@ -63,13 +65,13 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
     const fx = (focalX / 100) * cw;
     const fy = (focalY / 100) * ch;
     ctx.strokeStyle = '#D4AF37';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.75;
     ctx.beginPath();
-    ctx.arc(fx, fy, 12, 0, Math.PI * 2);
-    ctx.moveTo(fx - 18, fy);
-    ctx.lineTo(fx + 18, fy);
-    ctx.moveTo(fx, fy - 18);
-    ctx.lineTo(fx, fy + 18);
+    ctx.arc(fx, fy, 13, 0, Math.PI * 2);
+    ctx.moveTo(fx - 20, fy);
+    ctx.lineTo(fx + 20, fy);
+    ctx.moveTo(fx, fy - 20);
+    ctx.lineTo(fx, fy + 20);
     ctx.stroke();
   };
 
@@ -90,9 +92,8 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 
   if (!open) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const loadFile = (file?: File | null) => {
+    if (!file || !file.type.startsWith('image/')) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
@@ -101,6 +102,16 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
       }
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    loadFile(e.target.files?.[0]);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragActive(false);
+    loadFile(e.dataTransfer.files?.[0]);
   };
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -112,23 +123,27 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
   };
 
   const handleSaveCropped = () => {
-    if (hasCustomFile && imgRef.current) {
-      const exportCanvas = document.createElement('canvas');
-      exportCanvas.width = 480;
-      exportCanvas.height = 580;
-      const ctx = exportCanvas.getContext('2d');
-      if (ctx) {
-        const img = imgRef.current;
-        const baseScale = Math.max(480 / img.naturalWidth, 580 / img.naturalHeight);
-        const scale = baseScale * zoom;
-        const dw = img.naturalWidth * scale;
-        const dh = img.naturalHeight * scale;
-        const dx = (480 - dw) * (focalX / 100);
-        const dy = (580 - dh) * (focalY / 100);
-        ctx.drawImage(img, dx, dy, dw, dh);
-        const dataUrl = exportCanvas.toDataURL('image/jpeg', 0.88);
-        onSave(dataUrl, 50, 30);
-        return;
+    if ((hasCustomFile || zoom > 1.02) && imgRef.current) {
+      try {
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 600;
+        exportCanvas.height = 750;
+        const ctx = exportCanvas.getContext('2d');
+        if (ctx) {
+          const img = imgRef.current;
+          const baseScale = Math.max(600 / img.naturalWidth, 750 / img.naturalHeight);
+          const scale = baseScale * zoom;
+          const dw = img.naturalWidth * scale;
+          const dh = img.naturalHeight * scale;
+          const dx = (600 - dw) * (focalX / 100);
+          const dy = (750 - dh) * (focalY / 100);
+          ctx.drawImage(img, dx, dy, dw, dh);
+          const dataUrl = exportCanvas.toDataURL('image/jpeg', 0.9);
+          onSave(dataUrl, 50, 30);
+          return;
+        }
+      } catch {
+        // Fallback to saving focal point directly
       }
     }
     onSave(urlInput, focalX, focalY);
@@ -136,7 +151,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
@@ -147,7 +162,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
       >
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
           <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
-            {lang === 'ar' ? 'استوديو قص الصور ونقطة التركيز' : 'Canvas Photo Crop & Focal-Point Studio'}
+            {lang === 'ar' ? 'تعديل الصورة وقص البورتريه' : 'Photo Upload, Crop & Focal Point'}
           </h3>
           <button type="button" onClick={onClose} className="p-1.5 rounded-lg surface-elevated cursor-pointer">
             <X className="w-4 h-4" />
@@ -159,31 +174,50 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
             <canvas
               ref={canvasRef}
               width={400}
-              height={480}
+              height={500}
               onClick={handleCanvasClick}
               className="w-full rounded-xl border border-[var(--border-strong)] cursor-crosshair bg-[#0B0E17]"
             />
             <div className="text-[11px] text-[var(--text-muted)] mt-2 text-center">
-              {lang === 'ar' ? 'انقر فوق الوجه لتثبيت نقطة التركيز تلقائياً' : 'Click directly on the eyes/face to lock focal point'}
+              {lang === 'ar'
+                ? 'اضغط مباشرة على الوجه لضبط نقطة التركيز داخل الإطار'
+                : 'Click directly on the face to center framing automatically'}
             </div>
           </div>
 
           <div className="md:col-span-6 space-y-4">
-            <div>
-              <label className="block text-xs text-[var(--text-muted)] mb-1">
-                {lang === 'ar' ? 'رفع صورة من جهازك (PNG / JPG / WEBP)' : 'Upload Portrait File (PNG / JPG / WEBP)'}
-              </label>
+            {/* Drag & Drop Upload Box */}
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={handleDrop}
+              onClick={() => fileInputRef.current?.click()}
+              className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
+                dragActive
+                  ? 'border-[var(--gold-400)] bg-[var(--gold-400)]/10'
+                  : 'border-[var(--border-subtle)] hover:border-[var(--gold-400)] bg-[var(--bg-elevated)]/40'
+              }`}
+            >
+              <Upload className="w-6 h-6 text-[var(--gold-400)] mx-auto mb-2" />
+              <div className="text-xs font-semibold text-[var(--text-primary)]">
+                {lang === 'ar' ? 'اسحب الصورة هنا أو اضغط للاختيار' : 'Drop photo here or click to browse'}
+              </div>
+              <div className="text-[11px] text-[var(--text-muted)] mt-1">PNG · JPG · WEBP</div>
               <input
+                ref={fileInputRef}
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/svg+xml"
                 onChange={handleFileChange}
-                className="w-full text-xs text-[var(--text-secondary)] file:me-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-[var(--bg-elevated)] file:text-[var(--text-primary)]"
+                className="hidden"
               />
             </div>
 
             <div>
               <label className="block text-xs text-[var(--text-muted)] mb-1">
-                {lang === 'ar' ? 'التكبير' : 'Zoom'}: <span className="font-mono-tabular">{zoom.toFixed(2)}x</span>
+                {lang === 'ar' ? 'التكبير (Zoom)' : 'Zoom'}: <span className="font-mono-tabular">{zoom.toFixed(2)}x</span>
               </label>
               <input
                 type="range"
@@ -198,7 +232,9 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-[var(--text-muted)] mb-1">Focal X (%)</label>
+                <label className="block text-xs text-[var(--text-muted)] mb-1">
+                  {lang === 'ar' ? 'أفقي X (%)' : 'Horizontal X (%)'}
+                </label>
                 <input
                   type="number"
                   min={0}
@@ -209,7 +245,9 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs text-[var(--text-muted)] mb-1">Focal Y (%)</label>
+                <label className="block text-xs text-[var(--text-muted)] mb-1">
+                  {lang === 'ar' ? 'رأسي Y (%)' : 'Vertical Y (%)'}
+                </label>
                 <input
                   type="number"
                   min={0}
@@ -223,11 +261,11 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 
             <div>
               <label className="block text-xs text-[var(--text-muted)] mb-1">
-                {lang === 'ar' ? 'أو مسار محلي / رابط صورة' : 'Or Local Path / Image URL'}
+                {lang === 'ar' ? 'أو مسار / رابط الصورة' : 'Or Local Path / URL'}
               </label>
               <input
                 type="text"
-                value={urlInput.startsWith('data:') ? '(Uploaded Local Cropped Image)' : urlInput}
+                value={urlInput.startsWith('data:') ? (lang === 'ar' ? '(تم رفع صورة محلية)' : '(Uploaded Local Image)') : urlInput}
                 onChange={(e) => {
                   setHasCustomFile(false);
                   setUrlInput(e.target.value);
@@ -242,7 +280,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
                 onClick={handleSaveCropped}
                 className="flex-1 py-2.5 rounded-lg text-xs font-semibold bg-gold-solid cursor-pointer"
               >
-                {lang === 'ar' ? 'حفظ البورتريه ونقطة التركيز' : 'Save Portrait & Focal Point'}
+                {lang === 'ar' ? 'حفظ الصورة' : 'Save Photo'}
               </button>
               <button
                 type="button"

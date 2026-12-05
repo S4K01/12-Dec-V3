@@ -17,7 +17,7 @@ interface GraduateDossierProps {
   isRtl: boolean;
   accentColor: string;
   textScale: number;
-  visiblePhotosLimit: number;
+  visiblePhotosLimit?: number;
   transitionMs: number;
   hidePortraitBlock?: boolean;
   revealStep?: 1 | 2 | 3;
@@ -32,7 +32,6 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
   isRtl,
   accentColor,
   textScale,
-  visiblePhotosLimit,
   transitionMs,
   hidePortraitBlock = false,
   revealStep = 3,
@@ -70,8 +69,8 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
     if (!nodes.length) return;
     const primaryPreset = visibleBlocks[0]?.animation_preset || 'champagne_blur_in';
     const tween = animateElementsWithPreset(nodes, primaryPreset, {
-      durationMs: Math.min(transitionMs, 780),
-      staggerMs: 48,
+      durationMs: Math.min(transitionMs, 760),
+      staggerMs: 42,
       isRtl,
     });
     return () => {
@@ -89,55 +88,69 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
   const quote = lang === 'ar' ? graduate.quote_ar : graduate.quote_en;
   const dedication = lang === 'ar' ? graduate.dedication_ar : graduate.dedication_en;
 
+  // Fields not already rendered via dedicated custom_field_block entries
+  const blockFieldKeys = new Set(
+    blocks.filter((b) => b.block_type === 'custom_field_block' && b.field_key).map((b) => b.field_key!)
+  );
   const activeCustomFields = customFields
-    .filter((f) => f.is_visible && graduate.custom_fields[f.field_key])
+    .filter((f) => f.is_visible && !blockFieldKeys.has(f.field_key) && graduate.custom_fields[f.field_key])
     .sort((a, b) => a.display_order - b.display_order);
 
   return (
     <div
       ref={containerRef}
-      className="space-y-4"
-      style={{ fontSize: `${Math.max(0.85, Math.min(1.3, textScale))}rem` }}
+      className="divide-y divide-[var(--border-hairline)]"
+      style={{ fontSize: `${Math.max(0.85, Math.min(1.28, textScale))}rem` }}
     >
-      {visibleBlocks.map((block) => {
+      {visibleBlocks.map((block, index) => {
         const blockTitle = lang === 'ar' ? block.title_ar : block.title_en;
+        const padClass = index === 0 ? 'pb-5' : 'py-5';
 
         switch (block.block_type) {
           case 'hero_portrait':
             return (
-              <div
-                key={block.id}
-                data-s2-block
-                className="relative rounded-xl overflow-hidden border border-[var(--border-hairline)] aspect-[4/3] max-h-[340px]"
-              >
-                <img
-                  src={graduate.photo_url}
-                  alt={name}
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: `${graduate.focal_x}% ${graduate.focal_y}%` }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <div className="absolute bottom-3 start-4 text-xs font-mono-tabular" style={{ color: accentColor }}>
-                  STAGE #{graduate.stage_number} · {graduate.department_code}
+              <div key={block.id} data-s2-block className={padClass}>
+                <div className="relative rounded-xl overflow-hidden border border-[var(--border-hairline)] aspect-[4/3] max-h-[340px]">
+                  <img
+                    src={graduate.photo_url}
+                    alt={name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: `${graduate.focal_x}% ${graduate.focal_y}%` }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 start-4 text-xs font-mono-tabular" style={{ color: accentColor }}>
+                    #{graduate.stage_number} · {graduate.department_code}
+                  </div>
                 </div>
               </div>
             );
 
           case 'identity_header':
             return (
-              <div key={block.id} data-s2-block className="pb-3 border-b border-[var(--border-hairline)]">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular mb-1.5" style={{ color: accentColor }}>
-                  <span>STAGE #{graduate.stage_number}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{nick}</span>
+              <div key={block.id} data-s2-block className={padClass}>
+                <div
+                  className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular tracking-wider mb-2.5"
+                  style={{ color: accentColor }}
+                >
+                  <span>#{graduate.stage_number}</span>
+                  {nick && (
+                    <>
+                      <span className="opacity-50" aria-hidden="true">·</span>
+                      <span>{nick}</span>
+                    </>
+                  )}
                   {graduate.is_valedictorian && (
                     <>
-                      <span aria-hidden="true">·</span>
-                      <span>{lang === 'ar' ? 'أوائل الدفعة' : 'Class Valedictorian'}</span>
+                      <span className="opacity-50" aria-hidden="true">·</span>
+                      <span>{lang === 'ar' ? 'أوائل الدفعة' : 'Top of Class'}</span>
                     </>
                   )}
                 </div>
-                <h3 className="font-display font-bold text-[1.85em] leading-tight text-[var(--text-primary)]">
+                <h3
+                  className="font-display font-bold text-[2.1em] leading-[1.12] tracking-tight text-[var(--text-primary)]"
+                  style={{ textWrap: 'balance' }}
+                >
                   {name}
                 </h3>
               </div>
@@ -145,72 +158,83 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
 
           case 'department_ribbon':
             return (
-              <div key={block.id} data-s2-block className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-                <span className="font-semibold" style={{ color: dept?.accent_color || accentColor }}>
+              <div key={block.id} data-s2-block className="py-3.5 flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+                <span className="text-[var(--text-muted)]">{blockTitle}:</span>
+                <span className="font-mono-tabular font-semibold tracking-wider" style={{ color: dept?.accent_color || accentColor }}>
                   {graduate.department_code}
                 </span>
-                <span aria-hidden="true">·</span>
+                <span className="text-[var(--text-muted)]" aria-hidden="true">/</span>
                 <span>{dept ? (lang === 'ar' ? dept.name_ar : dept.name_en) : graduate.department_code}</span>
               </div>
             );
 
           case 'specialization_gpa':
+            if (!spec && !honors) return null;
             return (
-              <div
-                key={block.id}
-                data-s2-block
-                className="p-4 rounded-xl bg-[var(--bg-elevated)]/70 border border-[var(--border-hairline)]"
-              >
-                <div className="text-xs text-[var(--text-muted)] mb-1">{blockTitle}</div>
-                <div className="font-semibold text-[var(--text-primary)]">{spec}</div>
-                <div className="text-xs mt-1.5 font-medium tabular-nums" style={{ color: accentColor }}>
-                  {honors}
-                </div>
+              <div key={block.id} data-s2-block className={`${padClass} grid grid-cols-1 sm:grid-cols-2 gap-4`}>
+                {spec && (
+                  <div>
+                    <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1">{blockTitle}</div>
+                    <div className="font-semibold text-[0.98em] text-[var(--text-primary)]">{spec}</div>
+                  </div>
+                )}
+                {honors && (
+                  <div>
+                    <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1">
+                      {lang === 'ar' ? 'التقدير' : 'GPA / Standing'}
+                    </div>
+                    <div className="text-[0.92em] font-semibold tabular-nums" style={{ color: accentColor }}>
+                      {honors}
+                    </div>
+                  </div>
+                )}
               </div>
             );
 
           case 'graduation_project':
+            if (!projTitle && !projSum) return null;
             return (
-              <div
-                key={block.id}
-                data-s2-block
-                className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]"
-              >
-                <div className="text-xs text-[var(--text-muted)] mb-1">{blockTitle}</div>
-                <div className="font-semibold text-[1.06em] text-[var(--text-primary)] mb-1.5">{projTitle}</div>
-                <p className="text-[0.86em] text-[var(--text-secondary)] leading-relaxed">{projSum}</p>
+              <div key={block.id} data-s2-block className={padClass}>
+                <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">{blockTitle}</div>
+                {projTitle && (
+                  <div className="font-display font-semibold text-[1.15em] text-[var(--text-primary)] mb-2 leading-snug">
+                    {projTitle}
+                  </div>
+                )}
+                {projSum && (
+                  <p className="text-[0.88em] text-[var(--text-secondary)] leading-[1.68]">{projSum}</p>
+                )}
               </div>
             );
 
           case 'tech_stack_chips':
             if (!graduate.tech_stack.length) return null;
             return (
-              <div key={block.id} data-s2-block className="text-xs text-[var(--text-secondary)]">
-                <span className="text-[var(--text-muted)] me-2">{blockTitle}:</span>
-                <span className="font-mono-tabular text-[var(--text-primary)]">
-                  {graduate.tech_stack.join(' · ')}
-                </span>
+              <div key={block.id} data-s2-block className="py-4">
+                <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">{blockTitle}</div>
+                <div className="text-xs font-mono-tabular text-[var(--text-primary)] leading-relaxed">
+                  {graduate.tech_stack.join('  ·  ')}
+                </div>
               </div>
             );
 
           case 'favorite_quote':
             if (!quote) return null;
             return (
-              <blockquote
-                key={block.id}
-                data-s2-block
-                className="p-4 rounded-xl bg-[var(--bg-elevated)]/40 border border-[var(--border-hairline)] italic text-[0.94em] text-[var(--text-primary)] leading-relaxed"
-              >
-                “{quote}”
-              </blockquote>
+              <div key={block.id} data-s2-block className={padClass}>
+                <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1.5">{blockTitle}</div>
+                <blockquote className="font-display italic text-[1.02em] text-[var(--text-primary)] leading-[1.65]">
+                  “{quote}”
+                </blockquote>
+              </div>
             );
 
           case 'achievement_badges':
             if (!graduate.achievements.length) return null;
             return (
-              <div key={block.id} data-s2-block>
-                <div className="text-xs text-[var(--text-muted)] mb-1.5">{blockTitle}</div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium" style={{ color: accentColor }}>
+              <div key={block.id} data-s2-block className="py-4">
+                <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-2">{blockTitle}</div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs font-medium" style={{ color: accentColor }}>
                   {graduate.achievements.map((ach, i) => (
                     <span key={i}>
                       {i > 0 && <span className="me-3 text-[var(--text-muted)]">·</span>}
@@ -224,36 +248,61 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
           case 'mentor_dedication':
             if (!dedication) return null;
             return (
-              <div key={block.id} data-s2-block className="text-xs text-[var(--text-secondary)] pt-1">
+              <div key={block.id} data-s2-block className="py-4 text-xs text-[var(--text-secondary)] leading-relaxed">
                 <span className="text-[var(--text-muted)] me-2">{blockTitle}:</span>
-                <span>{dedication}</span>
+                <span className="text-[var(--text-primary)]">{dedication}</span>
               </div>
             );
+
+          case 'custom_field_block': {
+            const fKey = block.field_key || block.block_key;
+            const val = (graduate.custom_fields?.[fKey] || '').trim();
+            if (!val) return null;
+            const fType = block.field_type || 'text';
+            return (
+              <div key={block.id} data-s2-block className="py-4">
+                <div className="text-[11px] tracking-wider text-[var(--text-muted)] mb-1">{blockTitle}</div>
+                {fType === 'url' ? (
+                  <a
+                    href={val.startsWith('http') ? val : `https://${val}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm font-medium underline underline-offset-4 break-all"
+                    style={{ color: accentColor }}
+                  >
+                    {val}
+                  </a>
+                ) : fType === 'paragraph' ? (
+                  <p className="text-[0.9em] text-[var(--text-secondary)] leading-relaxed">{val}</p>
+                ) : (
+                  <div
+                    className="text-[0.95em] font-semibold"
+                    style={{ color: fType === 'badge' ? accentColor : 'var(--text-primary)' }}
+                  >
+                    {val}
+                  </div>
+                )}
+              </div>
+            );
+          }
 
           case 'custom_field_grid':
             if (!activeCustomFields.length) return null;
             return (
-              <div
-                key={block.id}
-                data-s2-block
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"
-              >
+              <div key={block.id} data-s2-block className={`${padClass} grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4`}>
                 {activeCustomFields.map((field) => {
                   const val = graduate.custom_fields[field.field_key];
                   return (
-                    <div
-                      key={field.id}
-                      className="p-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)]"
-                    >
+                    <div key={field.id}>
                       <div className="text-[11px] text-[var(--text-muted)] mb-0.5">
                         {lang === 'ar' ? field.label_ar : field.label_en}
                       </div>
                       {field.field_type === 'url' ? (
                         <a
-                          href={val}
+                          href={val.startsWith('http') ? val : `https://${val}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs font-medium underline"
+                          className="text-xs font-medium underline underline-offset-4 break-all"
                           style={{ color: accentColor }}
                         >
                           {val}
@@ -272,23 +321,6 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
               </div>
             );
 
-          case 'multi_photo_strip': {
-            const photos = (graduate.gallery_photos || []).slice(0, Math.max(1, visiblePhotosLimit));
-            if (!photos.length) return null;
-            return (
-              <div key={block.id} data-s2-block>
-                <div className="text-xs text-[var(--text-muted)] mb-2">{blockTitle}</div>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {photos.map((url, idx) => (
-                    <div key={idx} className="aspect-[4/3] rounded-lg overflow-hidden border border-[var(--border-hairline)]">
-                      <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
           case 'custom_text_block': {
             const body =
               lang === 'ar'
@@ -296,12 +328,8 @@ export const GraduateDossier: React.FC<GraduateDossierProps> = ({
                 : String(block.config.body_en || '');
             if (!body) return null;
             return (
-              <div
-                key={block.id}
-                data-s2-block
-                className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-xs text-[var(--text-secondary)] leading-relaxed"
-              >
-                <div className="font-semibold mb-1" style={{ color: accentColor }}>
+              <div key={block.id} data-s2-block className={`${padClass} text-xs text-[var(--text-secondary)] leading-relaxed`}>
+                <div className="font-semibold mb-1.5" style={{ color: accentColor }}>
                   {blockTitle}
                 </div>
                 <div>{body}</div>

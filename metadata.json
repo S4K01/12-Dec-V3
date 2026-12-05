@@ -1,5 +1,8 @@
 {
   "name": "12/DEC Graduation Stage Showcase",
   "description": "100% Offline-Ready 4K Auditorium Graduation Showcase, Three.js 3D Stage & Helical Spiral, GSAP Motion Studio, Dual-Screen Live Projector System, and Executive Admin CMS.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
